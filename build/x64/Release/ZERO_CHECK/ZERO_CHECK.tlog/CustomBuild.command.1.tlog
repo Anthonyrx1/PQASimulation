@@ -1,0 +1,10 @@
+^C:\USERS\ANTHO\PERSONALPROJECTS\PQASIMULATION\BUILD\CMAKEFILES\FC28FAE2CF377002787A2444E2BB55AD\GENERATE.STAMP.RULE
+setlocal
+C:\Users\antho\AppData\Local\Programs\Python\Python312\Lib\site-packages\cmake\data\bin\cmake.exe -SC:/Users/antho/PersonalProjects/PQASimulation/cpp -BC:/Users/antho/PersonalProjects/PQASimulation/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/antho/PersonalProjects/PQASimulation/build/Project.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

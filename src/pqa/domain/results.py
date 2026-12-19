@@ -1,0 +1,97 @@
+from dataclasses import dataclass
+from enum import Enum, IntFlag
+from typing import Optional, Tuple
+
+
+class QualityFlags(IntFlag):
+    NONE = 0
+    LOW_SIGNAL = 1 << 0
+    UNSYNCHRONIZED = 1 << 1
+    TRACKING_LOST = 1 << 2
+    DISCONTINUITY = 1 << 3
+    INCOMPLETE = 1 << 4
+    DROPPED_RECORDS = 1 << 5
+
+
+class AnalyzerId(str, Enum):
+    RMS = "RMS"
+    HARMONICS = "HARMONICS"
+    UNBALANCE = "UNBALANCE"
+    VOLTAGE_EVENTS = "VOLTAGE_EVENTS"
+    FREQUENCY = "FREQUENCY"
+    POWER_ENERGY = "POWER_ENERGY"
+
+
+class QuantityId(str, Enum):
+    VOLTAGE_RMS = "VOLTAGE_RMS"
+    CURRENT_RMS = "CURRENT_RMS"
+    VOLTAGE_PEAK = "VOLTAGE_PEAK"
+    CURRENT_PEAK = "CURRENT_PEAK"
+    CREST_FACTOR = "CREST_FACTOR"
+    FUNDAMENTAL_FREQUENCY = "FUNDAMENTAL_FREQUENCY"
+    HARMONIC_MAGNITUDE = "HARMONIC_MAGNITUDE"
+    THD = "THD"
+    POSITIVE_SEQUENCE_RATIO = "POSITIVE_SEQUENCE_RATIO"
+    NEGATIVE_SEQUENCE_RATIO = "NEGATIVE_SEQUENCE_RATIO"
+    ZERO_SEQUENCE_RATIO = "ZERO_SEQUENCE_RATIO"
+    ACTIVE_POWER = "ACTIVE_POWER"
+    REACTIVE_POWER = "REACTIVE_POWER"
+    APPARENT_POWER = "APPARENT_POWER"
+    POWER_FACTOR = "POWER_FACTOR"
+    DISTORTION_POWER = "DISTORTION_POWER"
+    NEUTRAL_CURRENT_RMS = "NEUTRAL_CURRENT_RMS"
+    ACTIVE_ENERGY = "ACTIVE_ENERGY"
+    IMPORT_ENERGY = "IMPORT_ENERGY"
+    EXPORT_ENERGY = "EXPORT_ENERGY"
+    REACTIVE_ENERGY = "REACTIVE_ENERGY"
+
+
+class ChannelId(str, Enum):
+    L1 = "L1"
+    L2 = "L2"
+    L3 = "L3"
+    NEUTRAL = "NEUTRAL"
+
+
+class EventKind(str, Enum):
+    DIP = "DIP"
+    SWELL = "SWELL"
+    INTERRUPTION = "INTERRUPTION"
+
+
+class EventStatus(str, Enum):
+    OPEN = "OPEN"
+    CLOSED = "CLOSED"
+    INCOMPLETE = "INCOMPLETE"
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisRecord:
+    analyzer: AnalyzerId
+    quantity: QuantityId
+    channel: ChannelId
+    harmonic_order: Optional[int]
+    value: float
+    global_start_sample_index: int
+    sample_count: int
+    flags: QualityFlags
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisEvent:
+    kind: EventKind
+    affected_channels: Tuple[ChannelId, ...]
+    extreme_value: float
+    reference_value: float
+    start_sample_index: int
+    end_sample_index: Optional[int]
+    status: EventStatus
+    flags: QualityFlags
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisBatch:
+    records: Tuple[AnalysisRecord, ...]
+    events: Tuple[AnalysisEvent, ...]
+    dropped_records: int
+    flags: QualityFlags

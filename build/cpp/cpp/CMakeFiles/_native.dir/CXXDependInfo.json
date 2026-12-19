@@ -1,0 +1,35 @@
+{
+	"bmi-installation" : null,
+	"compiler-frontend-variant" : "GNU",
+	"compiler-id" : "GNU",
+	"compiler-simulate-id" : "",
+	"config" : "Debug",
+	"cxx-modules" : {},
+	"database-info" : null,
+	"dir-cur-bld" : "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/cpp",
+	"dir-cur-src" : "C:/Users/antho/PersonalProjects/PQASimulation/cpp",
+	"dir-top-bld" : "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp",
+	"dir-top-src" : "C:/Users/antho/PersonalProjects/PQASimulation",
+	"exports" : [],
+	"forward-modules-from-target-dirs" : [],
+	"include-dirs" : 
+	[
+		"C:\\Users\\antho\\PersonalProjects\\PQASimulation\\cpp\\src",
+		"_deps\\pybind11-src\\include",
+		"C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Include"
+	],
+	"language" : "CXX",
+	"linked-target-dirs" : 
+	[
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/cpp/CMakeFiles/@cmake_cxx_std.dir"
+	],
+	"module-dir" : "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/cpp/CMakeFiles/_native.dir",
+	"sources" : 
+	{
+		"cpp/CMakeFiles/_native.dir/bindings/module.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/antho/PersonalProjects/PQASimulation/cpp/bindings/module.cpp"
+		}
+	}
+}

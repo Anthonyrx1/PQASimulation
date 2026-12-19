@@ -1,0 +1,176 @@
+#include "engine/engine.hpp"
+
+#include "analysis/essential/harmonics.hpp"
+#include "analysis/essential/unbalance.hpp"
+#include "analysis/essential/unbalance.hpp"
+#include "analysis/essential/volts_amps_hertz.hpp"
+#include "analysis/advanced/power_energy.hpp"
+
+#include <array>
+#include <cmath>
+#include <stdexcept>
+
+namespace pqa::engine {
+
+Engine::Engine(common::EngineConfig config)
+    : config_(config),
+      voltage_events_(
+          config.nominal_frequency_hz,
+          config.sample_rate_hz,
+          config.thresholds,
+          config.u_din_vrms_ln) {
+    if (!std::isfinite(config.sample_rate_hz) || config.sample_rate_hz <= 0.0 ||
+        !std::isfinite(config.nominal_frequency_hz) ||
+        config.nominal_frequency_hz <= 0.0 ||
+        !std::isfinite(config.u_din_vrms_ln) ||
+        config.u_din_vrms_ln <= 0.0 ||
+        config.block_size == 0) {
+        throw std::invalid_argument("invalid engine configuration");
+    }
+    if (config.h_max > 50) {
+        throw std::invalid_argument("h_max must not exceed 50");
+    }
+    const double nyquist = config.sample_rate_hz / 2.0;
+    if (static_cast<double>(config.h_max) * config.nominal_frequency_hz > nyquist) {
+        throw std::invalid_argument("harmonic maximum exceeds Nyquist");
+    }
+}
+
+common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
+    if (input.sample_rate_hz != config_.sample_rate_hz) {
+        throw std::invalid_argument("block sample rate differs from engine configuration");
+    }
+    if (input.first_sample_index < 0) {
+        throw std::invalid_argument("first_sample_index must be non-negative");
+    }
+    const std::array<common::ConstDoubleSpan, 6> channels{
+        input.voltage_l1, input.voltage_l2, input.voltage_l3,
+        input.current_l1, input.current_l2, input.current_l3
+    };
+    const std::size_t size = channels[0].size();
+    if (size == 0) {
+        throw std::invalid_argument("input block must not be empty");
+    }
+    for (const common::ConstDoubleSpan channel : channels) {
+        if (channel.size() != size) {
+            throw std::invalid_argument("all input channels must have matching lengths");
+        }
+    }
+
+    common::AnalysisBatch batch;
+    if (expected_next_index_.has_value() &&
+        input.first_sample_index < *expected_next_index_) {
+        throw std::invalid_argument("overlap or backward sample index");
+    }
+    if (expected_next_index_.has_value() &&
+        input.first_sample_index > *expected_next_index_) {
+        batch.flags = batch.flags | common::QualityFlags::Discontinuity;
+        reset();
+        voltage_events_.reset();
+    }
+
+    batch.records.reserve(static_cast<std::size_t>(config_.output_capacity));
+
+    common::AnalysisBatch electrical = pqa::analysis::volts_amps_hertz_batch(
+        input.voltage_l1, input.voltage_l2, input.voltage_l3,
+        input.current_l1, input.current_l2, input.current_l3,
+        config_.sample_rate_hz,
+        config_.nominal_frequency_hz,
+        config_.tracking_minimum_amplitude,
+        input.first_sample_index);
+    batch.records.insert(batch.records.end(),
+                         electrical.records.begin(), electrical.records.end());
+
+    const pqa::analysis::SymmetricalComponents unbalance =
+        pqa::analysis::analyze_voltage_unbalance(
+            input.voltage_l1,
+            input.voltage_l2,
+            input.voltage_l3,
+            config_.sample_rate_hz,
+            config_.nominal_frequency_hz);
+    batch.records.push_back(common::Record{
+        common::AnalyzerId::Unbalance,
+        common::QuantityId::NegativeSequenceRatio,
+        common::ChannelId::L1,
+        std::nullopt,
+        unbalance.negative_ratio,
+        input.first_sample_index,
+        size,
+        common::QualityFlags::None
+    });
+    batch.records.push_back(common::Record{
+        common::AnalyzerId::Unbalance,
+        common::QuantityId::ZeroSequenceRatio,
+        common::ChannelId::L1,
+        std::nullopt,
+        unbalance.zero_ratio,
+        input.first_sample_index,
+        size,
+        common::QualityFlags::None
+    });
+
+    common::AnalysisBatch voltage_harmonics =
+        pqa::analysis::harmonics_batch(
+            input.voltage_l1,
+            common::ChannelId::L1,
+            common::QuantityId::HarmonicMagnitude,
+            common::QuantityId::Thd,
+            config_.sample_rate_hz,
+            config_.nominal_frequency_hz,
+            config_.h_max,
+            input.first_sample_index);
+    batch.records.insert(
+        batch.records.end(),
+        voltage_harmonics.records.begin(),
+        voltage_harmonics.records.end());
+
+    common::AnalysisBatch power =
+        pqa::analysis::power_energy_batch(
+            input.voltage_l1,
+            input.voltage_l2,
+            input.voltage_l3,
+            input.current_l1,
+            input.current_l2,
+            input.current_l3,
+            config_.sample_rate_hz,
+            config_.nominal_frequency_hz,
+            input.first_sample_index);
+    batch.records.insert(
+        batch.records.end(),
+        power.records.begin(),
+        power.records.end());
+
+    voltage_events_.process(
+        input.voltage_l1, input.voltage_l2, input.voltage_l3,
+        input.first_sample_index);
+    common::AnalysisBatch voltage_event_output = voltage_events_.take_events();
+    batch.events.insert(batch.events.end(),
+                        voltage_event_output.events.begin(),
+                        voltage_event_output.events.end());
+
+    if (batch.records.size() >
+        static_cast<std::size_t>(config_.output_capacity)) {
+        batch.dropped_records =
+            batch.records.size() -
+            static_cast<std::size_t>(config_.output_capacity);
+        batch.records.resize(
+            static_cast<std::size_t>(config_.output_capacity));
+        batch.flags =
+            batch.flags | common::QualityFlags::DroppedRecords;
+    }
+
+    expected_next_index_ =
+        input.first_sample_index + static_cast<std::int64_t>(size);
+    return batch;
+}
+
+common::AnalysisBatch Engine::flush() {
+    return voltage_events_.flush();
+}
+
+void Engine::reset() {
+    expected_next_index_.reset();
+    voltage_events_.reset();
+}
+
+}  // namespace pqa::engine

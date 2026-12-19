@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/catch2-populate"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/7fcd4ecdd3e38762830bffc317608f38/catch2-populate.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/2a7698e3cdd93b12e922d1bb5d1603b7/catch2-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-subbuild/CMakeFiles/78fd9e83735b1de18fcc825fd625c7a1/catch2-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"catch2-populate"
+		],
+		"name" : "catch2-populate"
+	}
+}

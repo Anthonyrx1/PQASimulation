@@ -1,0 +1,12 @@
+{
+	"import-error" : 
+	{
+		"message" : "Could not find `libstdc++.modules.json` resource",
+		"modules" : 
+		[
+			"std",
+			"std.compat"
+		]
+	},
+	"modules" : {}
+}

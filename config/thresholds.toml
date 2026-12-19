@@ -1,0 +1,5 @@
+[thresholds]
+dip_fraction = 0.90
+swell_fraction = 1.10
+interruption_fraction = 0.10
+hysteresis_fraction = 0.02

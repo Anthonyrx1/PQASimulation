@@ -1,0 +1,2812 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineSystem.cmake:220 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.26300 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Program used to build from build.ninja files."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ninja-build"
+      - "ninja"
+      - "samu"
+    candidate_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja-build.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja-build.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja-build"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/ninja"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/samu.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/samu.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/samu"
+      - "C:/Windows/System32/ninja-build.com"
+      - "C:/Windows/System32/ninja-build.exe"
+      - "C:/Windows/System32/ninja-build"
+      - "C:/Windows/System32/ninja.com"
+      - "C:/Windows/System32/ninja.exe"
+      - "C:/Windows/System32/ninja"
+      - "C:/Windows/System32/samu.com"
+      - "C:/Windows/System32/samu.exe"
+      - "C:/Windows/System32/samu"
+      - "C:/Windows/ninja-build.com"
+      - "C:/Windows/ninja-build.exe"
+      - "C:/Windows/ninja-build"
+      - "C:/Windows/ninja.com"
+      - "C:/Windows/ninja.exe"
+      - "C:/Windows/ninja"
+      - "C:/Windows/samu.com"
+      - "C:/Windows/samu.exe"
+      - "C:/Windows/samu"
+      - "C:/Windows/System32/wbem/ninja-build.com"
+      - "C:/Windows/System32/wbem/ninja-build.exe"
+      - "C:/Windows/System32/wbem/ninja-build"
+      - "C:/Windows/System32/wbem/ninja.com"
+      - "C:/Windows/System32/wbem/ninja.exe"
+      - "C:/Windows/System32/wbem/ninja"
+      - "C:/Windows/System32/wbem/samu.com"
+      - "C:/Windows/System32/wbem/samu.exe"
+      - "C:/Windows/System32/wbem/samu"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu"
+      - "C:/Windows/System32/OpenSSH/ninja-build.com"
+      - "C:/Windows/System32/OpenSSH/ninja-build.exe"
+      - "C:/Windows/System32/OpenSSH/ninja-build"
+      - "C:/Windows/System32/OpenSSH/ninja.com"
+      - "C:/Windows/System32/OpenSSH/ninja.exe"
+      - "C:/Windows/System32/OpenSSH/ninja"
+      - "C:/Windows/System32/OpenSSH/samu.com"
+      - "C:/Windows/System32/OpenSSH/samu.exe"
+      - "C:/Windows/System32/OpenSSH/samu"
+      - "C:/Program Files/dotnet/ninja-build.com"
+      - "C:/Program Files/dotnet/ninja-build.exe"
+      - "C:/Program Files/dotnet/ninja-build"
+      - "C:/Program Files/dotnet/ninja.com"
+      - "C:/Program Files/dotnet/ninja.exe"
+      - "C:/Program Files/dotnet/ninja"
+      - "C:/Program Files/dotnet/samu.com"
+      - "C:/Program Files/dotnet/samu.exe"
+      - "C:/Program Files/dotnet/samu"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja-build.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja-build.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja-build"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/ninja"
+      - "C:/Program Files/MATLAB/R2025b/bin/samu.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/samu.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/samu"
+      - "C:/Program Files/Git/cmd/ninja-build.com"
+      - "C:/Program Files/Git/cmd/ninja-build.exe"
+      - "C:/Program Files/Git/cmd/ninja-build"
+      - "C:/Program Files/Git/cmd/ninja.com"
+      - "C:/Program Files/Git/cmd/ninja.exe"
+      - "C:/Program Files/Git/cmd/ninja"
+      - "C:/Program Files/Git/cmd/samu.com"
+      - "C:/Program Files/Git/cmd/samu.exe"
+      - "C:/Program Files/Git/cmd/samu"
+      - "C:/ProgramData/chocolatey/bin/ninja-build.com"
+      - "C:/ProgramData/chocolatey/bin/ninja-build.exe"
+      - "C:/ProgramData/chocolatey/bin/ninja-build"
+      - "C:/ProgramData/chocolatey/bin/ninja.com"
+      - "C:/ProgramData/chocolatey/bin/ninja.exe"
+      - "C:/ProgramData/chocolatey/bin/ninja"
+      - "C:/ProgramData/chocolatey/bin/samu.com"
+      - "C:/ProgramData/chocolatey/bin/samu.exe"
+      - "C:/ProgramData/chocolatey/bin/samu"
+      - "C:/Program Files/Tailscale/ninja-build.com"
+      - "C:/Program Files/Tailscale/ninja-build.exe"
+      - "C:/Program Files/Tailscale/ninja-build"
+      - "C:/Program Files/Tailscale/ninja.com"
+      - "C:/Program Files/Tailscale/ninja.exe"
+      - "C:/Program Files/Tailscale/ninja"
+      - "C:/Program Files/Tailscale/samu.com"
+      - "C:/Program Files/Tailscale/samu.exe"
+      - "C:/Program Files/Tailscale/samu"
+      - "C:/Program Files/WSL/ninja-build.com"
+      - "C:/Program Files/WSL/ninja-build.exe"
+      - "C:/Program Files/WSL/ninja-build"
+      - "C:/Program Files/WSL/ninja.com"
+      - "C:/Program Files/WSL/ninja.exe"
+      - "C:/Program Files/WSL/ninja"
+      - "C:/Program Files/WSL/samu.com"
+      - "C:/Program Files/WSL/samu.exe"
+      - "C:/Program Files/WSL/samu"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja-build.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja-build.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja-build"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja.com"
+    found: "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:541 (find_file)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:583 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/"
+    found: "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: C:/msys64/ucrt64/bin/g++.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.exe"
+      
+      The CXX compiler identification is GNU, found in:
+        C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/4.5.1/CompilerIdCXX/a.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/ar.com"
+    found: "C:/msys64/ucrt64/bin/ar.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/ranlib.com"
+    found: "C:/msys64/ucrt64/bin/ranlib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/strip.com"
+    found: "C:/msys64/ucrt64/bin/strip.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/ld.com"
+    found: "C:/msys64/ucrt64/bin/ld.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/nm.com"
+    found: "C:/msys64/ucrt64/bin/nm.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/objdump.com"
+    found: "C:/msys64/ucrt64/bin/objdump.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/objcopy.com"
+    found: "C:/msys64/ucrt64/bin/objcopy.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/readelf.com"
+    found: "C:/msys64/ucrt64/bin/readelf.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/dlltool.com"
+    found: "C:/msys64/ucrt64/bin/dlltool.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/addr2line.com"
+    found: "C:/msys64/ucrt64/bin/addr2line.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeFindBinUtils.cmake:249 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/tapi.com"
+      - "C:/msys64/ucrt64/bin/tapi.exe"
+      - "C:/msys64/ucrt64/bin/tapi"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/tapi.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/tapi.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/tapi"
+      - "C:/Windows/System32/tapi.com"
+      - "C:/Windows/System32/tapi.exe"
+      - "C:/Windows/System32/tapi"
+      - "C:/Windows/tapi.com"
+      - "C:/Windows/tapi.exe"
+      - "C:/Windows/tapi"
+      - "C:/Windows/System32/wbem/tapi.com"
+      - "C:/Windows/System32/wbem/tapi.exe"
+      - "C:/Windows/System32/wbem/tapi"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/tapi.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/tapi.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/tapi"
+      - "C:/Windows/System32/OpenSSH/tapi.com"
+      - "C:/Windows/System32/OpenSSH/tapi.exe"
+      - "C:/Windows/System32/OpenSSH/tapi"
+      - "C:/Program Files/dotnet/tapi.com"
+      - "C:/Program Files/dotnet/tapi.exe"
+      - "C:/Program Files/dotnet/tapi"
+      - "C:/Program Files/MATLAB/R2025b/bin/tapi.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/tapi.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/tapi"
+      - "C:/Program Files/Git/cmd/tapi.com"
+      - "C:/Program Files/Git/cmd/tapi.exe"
+      - "C:/Program Files/Git/cmd/tapi"
+      - "C:/ProgramData/chocolatey/bin/tapi.com"
+      - "C:/ProgramData/chocolatey/bin/tapi.exe"
+      - "C:/ProgramData/chocolatey/bin/tapi"
+      - "C:/Program Files/Tailscale/tapi.com"
+      - "C:/Program Files/Tailscale/tapi.exe"
+      - "C:/Program Files/Tailscale/tapi"
+      - "C:/Program Files/WSL/tapi.com"
+      - "C:/Program Files/WSL/tapi.exe"
+      - "C:/Program Files/WSL/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/tapi"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/tapi.com"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/tapi"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/tapi.com"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/tapi.exe"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/tapi"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/tapi.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/tapi.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:208 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ar-14.2"
+      - "gcc-ar-14"
+      - "gcc-ar14"
+      - "gcc-ar"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/gcc-ar-14.2.com"
+      - "C:/msys64/ucrt64/bin/gcc-ar-14.2.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ar-14.2"
+      - "C:/msys64/ucrt64/bin/gcc-ar-14.com"
+      - "C:/msys64/ucrt64/bin/gcc-ar-14.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ar-14"
+      - "C:/msys64/ucrt64/bin/gcc-ar14.com"
+      - "C:/msys64/ucrt64/bin/gcc-ar14.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ar14"
+      - "C:/msys64/ucrt64/bin/gcc-ar.com"
+    found: "C:/msys64/ucrt64/bin/gcc-ar.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Compiler/GNU-FindBinUtils.cmake:33 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCXXCompiler.cmake:208 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ranlib-14.2"
+      - "gcc-ranlib-14"
+      - "gcc-ranlib14"
+      - "gcc-ranlib"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14.2.com"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14.2.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14.2"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14.com"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib-14"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib14.com"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib14.exe"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib14"
+      - "C:/msys64/ucrt64/bin/gcc-ranlib.com"
+    found: "C:/msys64/ucrt64/bin/gcc-ranlib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Platform/Windows-GNU.cmake:167 (enable_language)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Platform/Windows-GNU-CXX.cmake:2 (__windows_compiler_gnu)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXInformation.cmake:48 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "windres"
+      - "windres"
+    candidate_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/"
+      - "C:/Program Files (x86)/PQASimulation/bin/"
+      - "C:/Program Files (x86)/PQASimulation/sbin/"
+      - "C:/Program Files (x86)/PQASimulation/"
+    searched_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/windres.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/windres.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/windres"
+      - "C:/Windows/System32/windres.com"
+      - "C:/Windows/System32/windres.exe"
+      - "C:/Windows/System32/windres"
+      - "C:/Windows/windres.com"
+      - "C:/Windows/windres.exe"
+      - "C:/Windows/windres"
+      - "C:/Windows/System32/wbem/windres.com"
+      - "C:/Windows/System32/wbem/windres.exe"
+      - "C:/Windows/System32/wbem/windres"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/windres.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/windres.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/windres"
+      - "C:/Windows/System32/OpenSSH/windres.com"
+      - "C:/Windows/System32/OpenSSH/windres.exe"
+      - "C:/Windows/System32/OpenSSH/windres"
+      - "C:/Program Files/dotnet/windres.com"
+      - "C:/Program Files/dotnet/windres.exe"
+      - "C:/Program Files/dotnet/windres"
+      - "C:/Program Files/MATLAB/R2025b/bin/windres.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/windres.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/windres"
+      - "C:/Program Files/Git/cmd/windres.com"
+      - "C:/Program Files/Git/cmd/windres.exe"
+      - "C:/Program Files/Git/cmd/windres"
+      - "C:/ProgramData/chocolatey/bin/windres.com"
+      - "C:/ProgramData/chocolatey/bin/windres.exe"
+      - "C:/ProgramData/chocolatey/bin/windres"
+      - "C:/Program Files/Tailscale/windres.com"
+      - "C:/Program Files/Tailscale/windres.exe"
+      - "C:/Program Files/Tailscale/windres"
+      - "C:/Program Files/WSL/windres.com"
+      - "C:/Program Files/WSL/windres.exe"
+      - "C:/Program Files/WSL/windres"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/windres.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/windres.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/windres"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/windres.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/windres.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/windres"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/windres.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/windres.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/windres"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/windres.com"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/windres.exe"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/windres"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/windres.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/windres.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/windres"
+      - "C:/msys64/ucrt64/bin/windres.com"
+    found: "C:/msys64/ucrt64/bin/windres.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-eycmix"
+      binary: "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-eycmix"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: 'C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-eycmix'
+        
+        Run Build Command(s): C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja.exe -v cmTC_0d344
+        [1/2] C:\\msys64\\ucrt64\\bin\\g++.exe   -v -o CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj -c C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=C:\\msys64\\ucrt64\\bin\\g++.exe
+        Target: x86_64-w64-mingw32
+        Configured with: ../gcc-14.2.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=nocona --with-tune=generic --enable-languages=c,lto,c++,fortran,ada,objc,obj-c++,rust,jit --enable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts --enable-libstdcxx-time --disable-libstdcxx-pch --enable-lto --enable-libgomp --disable-libssp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Rev2, Built by MSYS2 project' --with-bugurl=https://github.com/msys2/MINGW-packages/issues --with-gnu-as --with-gnu-ld --disable-libstdcxx-debug --enable-plugin --with-boot-ldflags=-static-libstdc++ --with-stage1-ldflags=-static-libstdc++
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 14.2.0 (Rev2, Built by MSYS2 project) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/'
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/cc1plus.exe -quiet -v -iprefix C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/ -D_REENTRANT C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_0d344.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=nocona -version -o C:\\Users\\antho\\AppData\\Local\\Temp\\ccHBG0Kh.s
+        GNU C++17 (Rev2, Built by MSYS2 project) version 14.2.0 (x86_64-w64-mingw32)
+        	compiled by GNU C version 14.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.27-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/include"
+        ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0"
+        ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32"
+        ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward"
+        ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/include"
+        ignoring nonexistent directory "D:/a/msys64/ucrt64/include"
+        ignoring nonexistent directory "/ucrt64/include"
+        ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed"
+        ignoring nonexistent directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/include"
+        ignoring nonexistent directory "D:/a/msys64/ucrt64/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed
+        End of search list.
+        Compiler executable checksum: 0ae76c501e8dc149b84d2c95ded0e2f3
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/'
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj C:\\Users\\antho\\AppData\\Local\\Temp\\ccHBG0Kh.s
+        GNU assembler version 2.43.1 (x86_64-w64-mingw32) using BFD version (GNU Binutils) 2.43.1
+        COMPILER_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/
+        LIBRARY_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.'
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\g++.exe  -v -Wl,-v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_0d344.exe -Wl,--out-implib,libcmTC_0d344.dll.a -Wl,--major-image-version,0,--minor-image-version,0   && cd ."
+        Using built-in specs.
+        COLLECT_GCC=C:\\msys64\\ucrt64\\bin\\g++.exe
+        COLLECT_LTO_WRAPPER=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe
+        Target: x86_64-w64-mingw32
+        Configured with: ../gcc-14.2.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=nocona --with-tune=generic --enable-languages=c,lto,c++,fortran,ada,objc,obj-c++,rust,jit --enable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts --enable-libstdcxx-time --disable-libstdcxx-pch --enable-lto --enable-libgomp --disable-libssp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Rev2, Built by MSYS2 project' --with-bugurl=https://github.com/msys2/MINGW-packages/issues --with-gnu-as --with-gnu-ld --disable-libstdcxx-debug --enable-plugin --with-boot-ldflags=-static-libstdc++ --with-stage1-ldflags=-static-libstdc++
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 14.2.0 (Rev2, Built by MSYS2 project) 
+        COMPILER_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/
+        LIBRARY_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/;C:/msys64/ucrt64/bin/../lib/gcc/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/;C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d344.exe' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'cmTC_0d344.'
+         C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/collect2.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o
+        collect2 version 14.2.0
+        C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o
+        GNU ld (GNU Binutils) 2.43.1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d344.exe' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'cmTC_0d344.'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0]
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32]
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward]
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include]
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include]
+          add: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed]
+        end of search list found
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0] ==> [C:/msys64/ucrt64/include/c++/14.2.0]
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32] ==> [C:/msys64/ucrt64/include/c++/14.2.0/x86_64-w64-mingw32]
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward] ==> [C:/msys64/ucrt64/include/c++/14.2.0/backward]
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include] ==> [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include]
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include] ==> [C:/msys64/ucrt64/include]
+        collapse include dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed] ==> [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed]
+        implicit include dirs: [C:/msys64/ucrt64/include/c++/14.2.0;C:/msys64/ucrt64/include/c++/14.2.0/x86_64-w64-mingw32;C:/msys64/ucrt64/include/c++/14.2.0/backward;C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include;C:/msys64/ucrt64/include;C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: 'C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-eycmix']
+        ignore line: []
+        ignore line: [Run Build Command(s): C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja.exe -v cmTC_0d344]
+        ignore line: [[1/2] C:\\msys64\\ucrt64\\bin\\g++.exe   -v -o CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj -c C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=C:\\msys64\\ucrt64\\bin\\g++.exe]
+        ignore line: [Target: x86_64-w64-mingw32]
+        ignore line: [Configured with: ../gcc-14.2.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=nocona --with-tune=generic --enable-languages=c,lto,c++,fortran,ada,objc,obj-c++,rust,jit --enable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts --enable-libstdcxx-time --disable-libstdcxx-pch --enable-lto --enable-libgomp --disable-libssp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Rev2, Built by MSYS2 project' --with-bugurl=https://github.com/msys2/MINGW-packages/issues --with-gnu-as --with-gnu-ld --disable-libstdcxx-debug --enable-plugin --with-boot-ldflags=-static-libstdc++ --with-stage1-ldflags=-static-libstdc++]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 14.2.0 (Rev2  Built by MSYS2 project) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/']
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/cc1plus.exe -quiet -v -iprefix C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/ -D_REENTRANT C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_0d344.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=nocona -version -o C:\\Users\\antho\\AppData\\Local\\Temp\\ccHBG0Kh.s]
+        ignore line: [GNU C++17 (Rev2  Built by MSYS2 project) version 14.2.0 (x86_64-w64-mingw32)]
+        ignore line: [	compiled by GNU C version 14.2.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.27-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/include"]
+        ignore line: [ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0"]
+        ignore line: [ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32"]
+        ignore line: [ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward"]
+        ignore line: [ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/include"]
+        ignore line: [ignoring nonexistent directory "D:/a/msys64/ucrt64/include"]
+        ignore line: [ignoring nonexistent directory "/ucrt64/include"]
+        ignore line: [ignoring duplicate directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed"]
+        ignore line: [ignoring nonexistent directory "C:/msys64/ucrt64/lib/gcc/../../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/include"]
+        ignore line: [ignoring nonexistent directory "D:/a/msys64/ucrt64/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/x86_64-w64-mingw32]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include/c++/14.2.0/backward]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../include]
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 0ae76c501e8dc149b84d2c95ded0e2f3]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/']
+        ignore line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj C:\\Users\\antho\\AppData\\Local\\Temp\\ccHBG0Kh.s]
+        ignore line: [GNU assembler version 2.43.1 (x86_64-w64-mingw32) using BFD version (GNU Binutils) 2.43.1]
+        ignore line: [COMPILER_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/]
+        ignore line: [LIBRARY_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\g++.exe  -v -Wl -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_0d344.exe -Wl --out-implib libcmTC_0d344.dll.a -Wl --major-image-version 0 --minor-image-version 0   && cd ."]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=C:\\msys64\\ucrt64\\bin\\g++.exe]
+        ignore line: [COLLECT_LTO_WRAPPER=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe]
+        ignore line: [Target: x86_64-w64-mingw32]
+        ignore line: [Configured with: ../gcc-14.2.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=nocona --with-tune=generic --enable-languages=c,lto,c++,fortran,ada,objc,obj-c++,rust,jit --enable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts --enable-libstdcxx-time --disable-libstdcxx-pch --enable-lto --enable-libgomp --disable-libssp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Rev2, Built by MSYS2 project' --with-bugurl=https://github.com/msys2/MINGW-packages/issues --with-gnu-as --with-gnu-ld --disable-libstdcxx-debug --enable-plugin --with-boot-ldflags=-static-libstdc++ --with-stage1-ldflags=-static-libstdc++]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 14.2.0 (Rev2  Built by MSYS2 project) ]
+        ignore line: [COMPILER_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/]
+        ignore line: [LIBRARY_PATH=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0d344.exe' '-shared-libgcc' '-mtune=generic' '-march=nocona' '-dumpdir' 'cmTC_0d344.']
+        link line: [ C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/collect2.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o]
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/collect2.exe] ==> ignore
+          arg [-plugin] ==> ignore, skip following value
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll] ==> skip value of -plugin
+          arg [-plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe] ==> ignore
+          arg [-plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmingw32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmingwex] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmsvcrt] ==> ignore
+          arg [-plugin-opt=-pass-through=-lkernel32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lpthread] ==> ignore
+          arg [-plugin-opt=-pass-through=-ladvapi32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lshell32] ==> ignore
+          arg [-plugin-opt=-pass-through=-luser32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lkernel32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmingw32] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmingwex] ==> ignore
+          arg [-plugin-opt=-pass-through=-lmsvcrt] ==> ignore
+          arg [-plugin-opt=-pass-through=-lkernel32] ==> ignore
+          arg [-m] ==> ignore
+          arg [i386pep] ==> ignore
+          arg [-Bdynamic] ==> search dynamic
+          arg [-o] ==> ignore, skip following value
+          arg [cmTC_0d344.exe] ==> skip value of -o
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o] ==> obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o]
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o] ==> obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib]
+          arg [-LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../..] ==> dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj] ==> ignore
+          arg [--out-implib] ==> ignore
+          arg [libcmTC_0d344.dll.a] ==> ignore
+          arg [--major-image-version] ==> ignore
+          arg [0] ==> ignore
+          arg [--minor-image-version] ==> ignore
+          arg [0] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lmingw32] ==> lib [mingw32]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lmingwex] ==> lib [mingwex]
+          arg [-lmsvcrt] ==> lib [msvcrt]
+          arg [-lkernel32] ==> lib [kernel32]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-ladvapi32] ==> lib [advapi32]
+          arg [-lshell32] ==> lib [shell32]
+          arg [-luser32] ==> lib [user32]
+          arg [-lkernel32] ==> lib [kernel32]
+          arg [-lmingw32] ==> lib [mingw32]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lmingwex] ==> lib [mingwex]
+          arg [-lmsvcrt] ==> lib [msvcrt]
+          arg [-lkernel32] ==> lib [kernel32]
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o] ==> obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o]
+          arg [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o] ==> obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o]
+        ignore line: [collect2 version 14.2.0]
+        link line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o] ==> linker [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe]
+        link line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o] ==> linker architecture flags [-m;i386pep]
+        ignore line: [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/liblto_plugin.dll -plugin-opt=C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\antho\\AppData\\Local\\Temp\\cchWIreI.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_0d344.exe C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0 -LC:/msys64/ucrt64/bin/../lib/gcc -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib -LC:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../.. -v CMakeFiles/cmTC_0d344.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_0d344.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc_s -lgcc -lmingwex -lmsvcrt -lkernel32 C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o]
+        linker tool for 'CXX': C:/msys64/ucrt64/x86_64-w64-mingw32/bin/ld.exe -m;i386pep
+        remove lib [msvcrt]
+        remove lib [msvcrt]
+        collapse obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/crt2.o] ==> [C:/msys64/ucrt64/lib/crt2.o]
+        collapse obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o] ==> [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o]
+        collapse obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib/default-manifest.o] ==> [C:/msys64/ucrt64/lib/default-manifest.o]
+        collapse obj [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o] ==> [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0] ==> [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc] ==> [C:/msys64/ucrt64/lib/gcc]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib/../lib] ==> [C:/msys64/ucrt64/x86_64-w64-mingw32/lib]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../lib] ==> [C:/msys64/ucrt64/lib]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../../../x86_64-w64-mingw32/lib] ==> [C:/msys64/ucrt64/x86_64-w64-mingw32/lib]
+        collapse library dir [C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/14.2.0/../../..] ==> [C:/msys64/ucrt64/lib]
+        implicit libs: [stdc++;mingw32;gcc_s;gcc;mingwex;kernel32;pthread;advapi32;shell32;user32;kernel32;mingw32;gcc_s;gcc;mingwex;kernel32]
+        implicit objs: [C:/msys64/ucrt64/lib/crt2.o;C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/crtbegin.o;C:/msys64/ucrt64/lib/default-manifest.o;C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/crtend.o]
+        implicit dirs: [C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0;C:/msys64/ucrt64/lib/gcc;C:/msys64/ucrt64/x86_64-w64-mingw32/lib;C:/msys64/ucrt64/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Internal/CMakeDetermineLinkerId.cmake:41 (message)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDetermineCompilerABI.cmake:337 (cmake_determine_linker_id)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/msys64/ucrt64/x86_64-w64-mingw32/bin/ld.exe" "-v"
+      GNU ld (GNU Binutils) 2.43.1
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindGit.cmake:111 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FetchContent.cmake:1889 (find_package)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FetchContent.cmake:2160 (cmake_language)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FetchContent.cmake:2401 (__FetchContent_Populate)"
+      - "cpp/CMakeLists.txt:10 (FetchContent_MakeAvailable)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git.cmd"
+      - "git"
+    candidate_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/"
+      - "C:/Program Files (x86)/PQASimulation/bin/"
+      - "C:/Program Files (x86)/PQASimulation/sbin/"
+      - "C:/Program Files (x86)/PQASimulation/"
+      - "C:/Users/antho/AppData/Local/Atlassian/SourceTree/git_local/bin/"
+    searched_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.cmd"
+      - "C:/Windows/System32/git.cmd.com"
+      - "C:/Windows/System32/git.cmd.exe"
+      - "C:/Windows/System32/git.cmd"
+      - "C:/Windows/git.cmd.com"
+      - "C:/Windows/git.cmd.exe"
+      - "C:/Windows/git.cmd"
+      - "C:/Windows/System32/wbem/git.cmd.com"
+      - "C:/Windows/System32/wbem/git.cmd.exe"
+      - "C:/Windows/System32/wbem/git.cmd"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd"
+      - "C:/Windows/System32/OpenSSH/git.cmd.com"
+      - "C:/Windows/System32/OpenSSH/git.cmd.exe"
+      - "C:/Windows/System32/OpenSSH/git.cmd"
+      - "C:/Program Files/dotnet/git.cmd.com"
+      - "C:/Program Files/dotnet/git.cmd.exe"
+      - "C:/Program Files/dotnet/git.cmd"
+      - "C:/Program Files/MATLAB/R2025b/bin/git.cmd.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/git.cmd.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/git.cmd"
+      - "C:/Program Files/Git/cmd/git.cmd.com"
+      - "C:/Program Files/Git/cmd/git.cmd.exe"
+      - "C:/Program Files/Git/cmd/git.cmd"
+      - "C:/ProgramData/chocolatey/bin/git.cmd.com"
+      - "C:/ProgramData/chocolatey/bin/git.cmd.exe"
+      - "C:/ProgramData/chocolatey/bin/git.cmd"
+      - "C:/Program Files/Tailscale/git.cmd.com"
+      - "C:/Program Files/Tailscale/git.cmd.exe"
+      - "C:/Program Files/Tailscale/git.cmd"
+      - "C:/Program Files/WSL/git.cmd.com"
+      - "C:/Program Files/WSL/git.cmd.exe"
+      - "C:/Program Files/WSL/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/git.cmd"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd"
+      - "C:/msys64/ucrt64/bin/git.cmd.com"
+      - "C:/msys64/ucrt64/bin/git.cmd.exe"
+      - "C:/msys64/ucrt64/bin/git.cmd"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/git.cmd"
+      - "C:/Program Files/bin/git.cmd.com"
+      - "C:/Program Files/bin/git.cmd.exe"
+      - "C:/Program Files/bin/git.cmd"
+      - "C:/Program Files/sbin/git.cmd.com"
+      - "C:/Program Files/sbin/git.cmd.exe"
+      - "C:/Program Files/sbin/git.cmd"
+      - "C:/Program Files/git.cmd.com"
+      - "C:/Program Files/git.cmd.exe"
+      - "C:/Program Files/git.cmd"
+      - "C:/Program Files (x86)/bin/git.cmd.com"
+      - "C:/Program Files (x86)/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/bin/git.cmd"
+      - "C:/Program Files (x86)/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/sbin/git.cmd"
+      - "C:/Program Files (x86)/git.cmd.com"
+      - "C:/Program Files (x86)/git.cmd.exe"
+      - "C:/Program Files (x86)/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/git.cmd"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/git.cmd"
+      - "C:/Program Files (x86)/PQASimulation/bin/git.cmd.com"
+      - "C:/Program Files (x86)/PQASimulation/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/PQASimulation/bin/git.cmd"
+      - "C:/Program Files (x86)/PQASimulation/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/PQASimulation/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/PQASimulation/sbin/git.cmd"
+      - "C:/Program Files (x86)/PQASimulation/git.cmd.com"
+      - "C:/Program Files (x86)/PQASimulation/git.cmd.exe"
+      - "C:/Program Files (x86)/PQASimulation/git.cmd"
+      - "C:/Users/antho/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.com"
+      - "C:/Users/antho/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.exe"
+      - "C:/Users/antho/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/git"
+      - "C:/Windows/System32/git.com"
+      - "C:/Windows/System32/git.exe"
+      - "C:/Windows/System32/git"
+      - "C:/Windows/git.com"
+      - "C:/Windows/git.exe"
+      - "C:/Windows/git"
+      - "C:/Windows/System32/wbem/git.com"
+      - "C:/Windows/System32/wbem/git.exe"
+      - "C:/Windows/System32/wbem/git"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git"
+      - "C:/Windows/System32/OpenSSH/git.com"
+      - "C:/Windows/System32/OpenSSH/git.exe"
+      - "C:/Windows/System32/OpenSSH/git"
+      - "C:/Program Files/dotnet/git.com"
+      - "C:/Program Files/dotnet/git.exe"
+      - "C:/Program Files/dotnet/git"
+      - "C:/Program Files/MATLAB/R2025b/bin/git.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/git.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/git"
+      - "C:/Program Files/Git/cmd/git.com"
+    found: "C:/Program Files/Git/cmd/git.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake:84 (try_compile)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CheckCXXCompilerFlag.cmake:103 (cmake_check_compiler_flag)"
+      - "build/cpp/_deps/catch2-src/CMake/CatchMiscFunctions.cmake:12 (check_cxx_compiler_flag)"
+      - "build/cpp/_deps/catch2-src/CMake/CatchMiscFunctions.cmake:120 (add_cxx_flag_if_supported_to_targets)"
+      - "build/cpp/_deps/catch2-src/src/CMakeLists.txt:352 (add_build_reproducibility_settings)"
+    checks:
+      - "Performing Test HAVE_FLAG__ffile_prefix_map_C__Users_antho_PersonalProjects_PQASimulation_build_cpp__deps_catch2_src__"
+    directories:
+      source: "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-1fdfx2"
+      binary: "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-1fdfx2"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/_deps/catch2-src/extras;C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/_deps/catch2-src/CMake"
+    buildResult:
+      variable: "HAVE_FLAG__ffile_prefix_map_C__Users_antho_PersonalProjects_PQASimulation_build_cpp__deps_catch2_src__"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-1fdfx2'
+        
+        Run Build Command(s): C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/ninja.exe -v cmTC_9abb2
+        [1/2] C:\\msys64\\ucrt64\\bin\\g++.exe -DHAVE_FLAG__ffile_prefix_map_C__Users_antho_PersonalProjects_PQASimulation_build_cpp__deps_catch2_src__  -std=c++20   -ffile-prefix-map=C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/_deps/catch2-src/= -o CMakeFiles/cmTC_9abb2.dir/src.cxx.obj -c C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/CMakeFiles/CMakeScratch/TryCompile-1fdfx2/src.cxx
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\g++.exe   CMakeFiles/cmTC_9abb2.dir/src.cxx.obj -o cmTC_9abb2.exe -Wl,--out-implib,libcmTC_9abb2.dll.a -Wl,--major-image-version,0,--minor-image-version,0  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPythonInterp.cmake:144 (find_program)"
+      - "build/cpp/_deps/pybind11-src/tools/FindPythonLibsNew.cmake:114 (find_package)"
+      - "build/cpp/_deps/pybind11-src/tools/pybind11Tools.cmake:50 (find_package)"
+      - "build/cpp/_deps/pybind11-src/tools/pybind11Common.cmake:228 (include)"
+      - "build/cpp/_deps/pybind11-src/CMakeLists.txt:251 (include)"
+    mode: "program"
+    variable: "PYTHON_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.7"
+      - "python3"
+    candidate_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/"
+      - "C:/Program Files (x86)/PQASimulation/bin/"
+      - "C:/Program Files (x86)/PQASimulation/sbin/"
+      - "C:/Program Files (x86)/PQASimulation/"
+    searched_directories:
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3.7.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3.7.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3.7"
+      - "C:/Windows/System32/python3.7.com"
+      - "C:/Windows/System32/python3.7.exe"
+      - "C:/Windows/System32/python3.7"
+      - "C:/Windows/python3.7.com"
+      - "C:/Windows/python3.7.exe"
+      - "C:/Windows/python3.7"
+      - "C:/Windows/System32/wbem/python3.7.com"
+      - "C:/Windows/System32/wbem/python3.7.exe"
+      - "C:/Windows/System32/wbem/python3.7"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3.7.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3.7.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3.7"
+      - "C:/Windows/System32/OpenSSH/python3.7.com"
+      - "C:/Windows/System32/OpenSSH/python3.7.exe"
+      - "C:/Windows/System32/OpenSSH/python3.7"
+      - "C:/Program Files/dotnet/python3.7.com"
+      - "C:/Program Files/dotnet/python3.7.exe"
+      - "C:/Program Files/dotnet/python3.7"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3.7.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3.7.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3.7"
+      - "C:/Program Files/Git/cmd/python3.7.com"
+      - "C:/Program Files/Git/cmd/python3.7.exe"
+      - "C:/Program Files/Git/cmd/python3.7"
+      - "C:/ProgramData/chocolatey/bin/python3.7.com"
+      - "C:/ProgramData/chocolatey/bin/python3.7.exe"
+      - "C:/ProgramData/chocolatey/bin/python3.7"
+      - "C:/Program Files/Tailscale/python3.7.com"
+      - "C:/Program Files/Tailscale/python3.7.exe"
+      - "C:/Program Files/Tailscale/python3.7"
+      - "C:/Program Files/WSL/python3.7.com"
+      - "C:/Program Files/WSL/python3.7.exe"
+      - "C:/Program Files/WSL/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3.7"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3.7"
+      - "C:/msys64/ucrt64/bin/python3.7.com"
+      - "C:/msys64/ucrt64/bin/python3.7.exe"
+      - "C:/msys64/ucrt64/bin/python3.7"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/python3.7.com"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/python3.7"
+      - "C:/Program Files/bin/python3.7.com"
+      - "C:/Program Files/bin/python3.7.exe"
+      - "C:/Program Files/bin/python3.7"
+      - "C:/Program Files/sbin/python3.7.com"
+      - "C:/Program Files/sbin/python3.7.exe"
+      - "C:/Program Files/sbin/python3.7"
+      - "C:/Program Files/python3.7.com"
+      - "C:/Program Files/python3.7.exe"
+      - "C:/Program Files/python3.7"
+      - "C:/Program Files (x86)/bin/python3.7.com"
+      - "C:/Program Files (x86)/bin/python3.7.exe"
+      - "C:/Program Files (x86)/bin/python3.7"
+      - "C:/Program Files (x86)/sbin/python3.7.com"
+      - "C:/Program Files (x86)/sbin/python3.7.exe"
+      - "C:/Program Files (x86)/sbin/python3.7"
+      - "C:/Program Files (x86)/python3.7.com"
+      - "C:/Program Files (x86)/python3.7.exe"
+      - "C:/Program Files (x86)/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/sbin/python3.7"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/python3.7.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/python3.7.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/python3.7"
+      - "C:/Program Files (x86)/PQASimulation/bin/python3.7.com"
+      - "C:/Program Files (x86)/PQASimulation/bin/python3.7.exe"
+      - "C:/Program Files (x86)/PQASimulation/bin/python3.7"
+      - "C:/Program Files (x86)/PQASimulation/sbin/python3.7.com"
+      - "C:/Program Files (x86)/PQASimulation/sbin/python3.7.exe"
+      - "C:/Program Files (x86)/PQASimulation/sbin/python3.7"
+      - "C:/Program Files (x86)/PQASimulation/python3.7.com"
+      - "C:/Program Files (x86)/PQASimulation/python3.7.exe"
+      - "C:/Program Files (x86)/PQASimulation/python3.7"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3.com"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3.exe"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/python3"
+      - "C:/Windows/System32/python3.com"
+      - "C:/Windows/System32/python3.exe"
+      - "C:/Windows/System32/python3"
+      - "C:/Windows/python3.com"
+      - "C:/Windows/python3.exe"
+      - "C:/Windows/python3"
+      - "C:/Windows/System32/wbem/python3.com"
+      - "C:/Windows/System32/wbem/python3.exe"
+      - "C:/Windows/System32/wbem/python3"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/python3"
+      - "C:/Windows/System32/OpenSSH/python3.com"
+      - "C:/Windows/System32/OpenSSH/python3.exe"
+      - "C:/Windows/System32/OpenSSH/python3"
+      - "C:/Program Files/dotnet/python3.com"
+      - "C:/Program Files/dotnet/python3.exe"
+      - "C:/Program Files/dotnet/python3"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/python3"
+      - "C:/Program Files/Git/cmd/python3.com"
+      - "C:/Program Files/Git/cmd/python3.exe"
+      - "C:/Program Files/Git/cmd/python3"
+      - "C:/ProgramData/chocolatey/bin/python3.com"
+      - "C:/ProgramData/chocolatey/bin/python3.exe"
+      - "C:/ProgramData/chocolatey/bin/python3"
+      - "C:/Program Files/Tailscale/python3.com"
+      - "C:/Program Files/Tailscale/python3.exe"
+      - "C:/Program Files/Tailscale/python3"
+      - "C:/Program Files/WSL/python3.com"
+      - "C:/Program Files/WSL/python3.exe"
+      - "C:/Program Files/WSL/python3"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/python3"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/python3"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3.com"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3.exe"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/python3"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3.com"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/python3"
+      - "C:/msys64/ucrt64/bin/python3.com"
+    found: "C:/msys64/ucrt64/bin/python3.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:2655 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "program"
+    variable: "_Python_EXECUTABLE_DEBUG"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.12_d"
+      - "python3_d"
+      - "python_d"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:3423 (find_library)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "library"
+    variable: "_Python_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: false
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python312"
+      - "python3.12"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/lib/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/lib/python3.12/config-3.12/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/lib/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/lib/"
+    found: "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/python312.lib"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/PQASimulation/bin"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin"
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:3619 (find_library)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "library"
+    variable: "_Python_LIBRARY_DEBUG"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python312_d"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/PQASimulation/bin"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin"
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:1545 (find_library)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:3637 (_python_find_runtime_library)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "library"
+    variable: "_Python_RUNTIME_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python312"
+      - "python3.12"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/bin/"
+      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/bin/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/bin/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/bin/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/bin/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/bin/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025b/bin/bin/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/Git/cmd/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/ProgramData/chocolatey/bin/bin/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Tailscale/bin/"
+      - "C:/Program Files/Tailscale/"
+      - "C:/Program Files/WSL/bin/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/bin/"
+      - "C:/Users/antho/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/msys64/ucrt64/bin/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/bin/"
+      - "C:/Users/antho/AppData/Local/gitkraken/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Microsoft VS Code/b0a88f1ae0/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/ripgrep/bin/win32-x64/"
+      - "C:/Program Files/lib/bin/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/bin/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/lib/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/lib/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/"
+      - "C:/Program Files (x86)/PQASimulation/lib/bin/"
+      - "C:/Program Files (x86)/PQASimulation/lib/"
+      - "C:/Program Files (x86)/PQASimulation/bin/"
+      - "C:/Program Files (x86)/PQASimulation/"
+      - "C:/Program Files (x86)/PQASimulation/bin/bin/"
+      - "C:/Program Files (x86)/PQASimulation/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin/"
+      - "/bin/bin/"
+      - "/bin/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/libs/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/bin/"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/bin/"
+    found: "C:/Users/antho/AppData/Local/Programs/Python/Python312/python312.dll"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/PQASimulation/bin"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/bin"
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:3958 (find_path)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "path"
+    variable: "_Python_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: false
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "Python.h"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include/"
+    found: "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include/"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:2655 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "program"
+    variable: "_Python_EXECUTABLE_DEBUG"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.16_d"
+      - "python3.15_d"
+      - "python3.14_d"
+      - "python3.13_d"
+      - "python3.12_d"
+      - "python3.11_d"
+      - "python3.10_d"
+      - "python3.9_d"
+      - "python3.8_d"
+      - "python3.7_d"
+      - "python3.6_d"
+      - "python3.5_d"
+      - "python3.4_d"
+      - "python3.3_d"
+      - "python3.2_d"
+      - "python3.1_d"
+      - "python3.0_d"
+      - "python3_d"
+      - "python_d"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython/Support.cmake:2655 (find_program)"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPython.cmake:777 (include)"
+      - "cpp/CMakeLists.txt:8 (find_package)"
+    mode: "program"
+    variable: "_Python_EXECUTABLE_DEBUG"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.16_d"
+      - "python3.15_d"
+      - "python3.14_d"
+      - "python3.13_d"
+      - "python3.12_d"
+      - "python3.11_d"
+      - "python3.10_d"
+      - "python3.9_d"
+      - "python3.8_d"
+      - "python3.7_d"
+      - "python3.6_d"
+      - "python3.5_d"
+      - "python3.4_d"
+      - "python3.3_d"
+      - "python3.2_d"
+      - "python3.1_d"
+      - "python3.0_d"
+      - "python3_d"
+      - "python_d"
+    candidate_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/"
+    searched_directories:
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.16_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.15_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.14_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.13_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.12_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.11_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.10_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.9_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.8_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.7_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.6_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.5_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.4_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.3_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.2_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.1_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3.0_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python3_d"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.com"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d.exe"
+      - "C:/Users/antho/AppData/Local/Programs/Python/Python312/python_d"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Tailscale\\"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\antho\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\antho\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+        - "c:\\Users\\antho\\AppData\\Local\\Programs\\Microsoft VS Code\\b0a88f1ae0\\resources\\app\\node_modules.asar.unpacked\\@microsoft\\copilot-sdk-win32-x64\\ripgrep\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/PQASimulation"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data"
+        - "C:/Program Files (x86)/PQASimulation"
+...
