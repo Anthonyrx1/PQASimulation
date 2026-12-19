@@ -1,0 +1,7 @@
+[disturbances]
+
+[disturbances.harmonics.fifth]
+order = 5
+amplitude_ratio = 0.0
+phase_deg = 0.0
+affected_channels = ["L1", "L2", "L3"]
