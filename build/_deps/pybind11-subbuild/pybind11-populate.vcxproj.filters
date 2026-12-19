@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\b59c6c66ae3eb845a3dedd61ffe5dc48\pybind11-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\e95364af9adb92eba6d45ebda6cb1e98\pybind11-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\d22c09545c23b5f513ec578593892c8b\pybind11-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-subbuild\CMakeFiles\pybind11-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C5AFCC4A-549A-3928-8010-B4D4483ADC04}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

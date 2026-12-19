@@ -1,3 +1,4 @@
 [nominal]
 voltage_rms_l_n = 120.0
 current_rms = 10.0
+fundamental_frequency_hz = 60.0

@@ -1,0 +1,11 @@
+{
+"rules": [
+{
+"primary-output": "cpp\\CMakeFiles\\_native.dir\\bindings\\module.cpp.obj",
+"requires": [
+]
+}
+],
+"version": 0,
+"revision": 0
+}

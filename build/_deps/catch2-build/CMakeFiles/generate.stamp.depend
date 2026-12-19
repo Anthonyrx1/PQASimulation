@@ -1,0 +1,7 @@
+# CMake generation dependency list for this directory.
+C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeDependentOption.cmake
+C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/CMakePackageConfigHelpers.cmake
+C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/GNUInstallDirs.cmake
+C:/Users/antho/AppData/Local/Programs/Python/Python312/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/WriteBasicConfigVersionFile.cmake
+C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-src/CMake/CatchConfigOptions.cmake
+C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-src/CMakeLists.txt

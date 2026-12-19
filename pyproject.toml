@@ -1,0 +1,12 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pqa-simulation"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.scikit-build]
+wheel.packages = ["src/pqa"]
+cmake.build-type = "Release"
