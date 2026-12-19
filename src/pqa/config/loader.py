@@ -15,6 +15,8 @@ from pqa.domain.settings import (
     PQASettings,
     SamplingSettings,
     ScenarioSettings,
+    ThresholdSettings,
+    FeatureSettings,
 )
 
 
@@ -46,7 +48,12 @@ def load_nominal_settings(path: str | Path) -> NominalSettings:
     table = _table(data, "nominal")
     voltage = table.get("voltage_rms_l_n", table.get("voltage_rms", 120.0))
     current = table.get("current_rms", 10.0)
-    return NominalSettings(voltage_rms_l_n=voltage, current_rms=current)
+    frequency = table.get("fundamental_frequency_hz", table.get("frequency_hz", 60.0))
+    return NominalSettings(
+        voltage_rms_l_n=voltage,
+        current_rms=current,
+        fundamental_frequency_hz=frequency,
+    )
 
 
 def load_sampling_settings(path: str | Path) -> SamplingSettings:
@@ -124,17 +131,68 @@ def load_disturbance_settings(path: str | Path) -> tuple[HarmonicSettings, ...]:
     return tuple(settings)
 
 
+def load_threshold_settings(path: str | Path) -> ThresholdSettings:
+    data = load_toml(path)
+    table = _table(data, "thresholds")
+    return ThresholdSettings(
+        dip_fraction=table.get("dip_fraction", 0.90),
+        swell_fraction=table.get("swell_fraction", 1.10),
+        interruption_fraction=table.get("interruption_fraction", 0.10),
+        hysteresis_fraction=table.get("hysteresis_fraction", 0.02),
+    )
+
+
+def load_feature_settings(path: str | Path) -> FeatureSettings:
+    data = load_toml(path)
+    table = _table(data, "features")
+    enabled = table.get(
+        "enabled_analyzers",
+        (
+            "VOLTS_AMPS_HERTZ",
+            "HARMONICS",
+            "UNBALANCE",
+            "VOLTAGE_EVENTS",
+            "POWER_ENERGY",
+        ),
+    )
+    if isinstance(enabled, str):
+        enabled = tuple(part.strip() for part in enabled.split(","))
+    return FeatureSettings(
+        enabled_analyzers=tuple(enabled),
+        h_max=table.get("h_max", 50),
+        tracking_minimum_fraction_of_u_din=table.get(
+            "tracking_minimum_fraction_of_u_din",
+            0.10,
+        ),
+        output_capacity=table.get("output_capacity", 1000),
+    )
+
+
 def load_settings(config_dir: str | Path = "config") -> PQASettings:
     directory = Path(config_dir)
     nominal = load_nominal_settings(directory / "nominal.toml")
     sampling = load_sampling_settings(directory / "sampling.toml")
     scenario = load_scenario_settings(directory / "scenarios" / "baseline.toml")
     disturbances = load_disturbance_settings(directory / "scenarios" / "disturbances.toml")
+    thresholds_path = directory / "thresholds.toml"
+    features_path = directory / "features.toml"
+    thresholds = (
+        load_threshold_settings(thresholds_path)
+        if thresholds_path.is_file()
+        else ThresholdSettings()
+    )
+    features = (
+        load_feature_settings(features_path)
+        if features_path.is_file()
+        else FeatureSettings()
+    )
     return PQASettings(
         nominal=nominal,
         sampling=sampling,
         scenario=scenario,
         disturbances=disturbances,
+        thresholds=thresholds,
+        features=features,
     )
 
 

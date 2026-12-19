@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/cpp/_deps/catch2-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

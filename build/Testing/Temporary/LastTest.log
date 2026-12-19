@@ -1,0 +1,41 @@
+Start testing: Dec 19 17:28 Central Standard Time
+----------------------------------------------------------
+1/2 Testing: pqa_dsp_tests
+1/2 Test: pqa_dsp_tests
+Command: "C:/Users/antho/PersonalProjects/PQASimulation/build/tests/cpp/Release/pqa_dsp_tests.exe"
+Directory: C:/Users/antho/PersonalProjects/PQASimulation/build/tests/cpp
+"pqa_dsp_tests" start time: Dec 19 17:28 Central Standard Time
+Output:
+----------------------------------------------------------
+Randomness seeded to: 1024884672
+===============================================================================
+All tests passed (17 assertions in 6 test cases)
+
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"pqa_dsp_tests" end time: Dec 19 17:28 Central Standard Time
+"pqa_dsp_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: pqa_engine_tests
+2/2 Test: pqa_engine_tests
+Command: "C:/Users/antho/PersonalProjects/PQASimulation/build/tests/cpp/Release/pqa_engine_tests.exe"
+Directory: C:/Users/antho/PersonalProjects/PQASimulation/build/tests/cpp
+"pqa_engine_tests" start time: Dec 19 17:28 Central Standard Time
+Output:
+----------------------------------------------------------
+Randomness seeded to: 1427926818
+===============================================================================
+All tests passed (9 assertions in 3 test cases)
+
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"pqa_engine_tests" end time: Dec 19 17:28 Central Standard Time
+"pqa_engine_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 19 17:28 Central Standard Time

@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/cmake_install.cmake",
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-build/cmake_install.cmake",
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/catch2-build/src/cmake_install.cmake",
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pybind11-build/cmake_install.cmake",
+		"C:/Users/antho/PersonalProjects/PQASimulation/build/tests/cpp/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

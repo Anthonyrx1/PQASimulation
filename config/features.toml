@@ -1,0 +1,5 @@
+[features]
+enabled_analyzers = ["VOLTS_AMPS_HERTZ", "HARMONICS", "UNBALANCE", "VOLTAGE_EVENTS", "POWER_ENERGY"]
+h_max = 50
+tracking_minimum_fraction_of_u_din = 0.10
+output_capacity = 1000
