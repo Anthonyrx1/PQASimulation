@@ -1,0 +1,7 @@
+[scenario]
+name = "baseline"
+fundamental_frequency_hz = 60.0
+voltage_rms_l_n = 120.0
+voltage_phase_offsets_deg = [0.0, -120.0, 120.0]
+current_rms = 10.0
+current_phase_offsets_deg = [0.0, -120.0, 120.0]
