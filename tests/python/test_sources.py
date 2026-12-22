@@ -1,10 +1,26 @@
 import numpy as np
 import pytest
 
-from pqa.domain.settings import HarmonicSettings, PQASettings, SamplingSettings, ScenarioSettings
+from pqa.domain.settings import (
+    FeatureSettings,
+    HarmonicSettings,
+    PQASettings,
+    SamplingSettings,
+    ScenarioSettings,
+)
 from pqa.domain.signal import SampleBlock
+from pqa.sources.disturbances.amplitude import (
+    AmplitudeDisturbance,
+    TimedAmplitudeEvent,
+)
 from pqa.sources.disturbances.harmonics import HarmonicDisturbance
+from pqa.sources.disturbances.unbalance import (
+    TimedUnbalanceEvent,
+    UnbalanceDisturbance,
+)
+from pqa.sources.file_source import FileSource
 from pqa.sources.generator import WaveformGenerator
+from pqa.sources.random_scenario import RandomScenarioSource
 
 
 def make_settings(*, harmonic_ratio: float = 0.0, block_size: int = 1000) -> PQASettings:
@@ -175,3 +191,195 @@ def test_sample_block_rejects_invalid_channels():
             first_sample_index=0,
             session_start_time=0.0,
         )
+
+
+def file_settings(sample_rate=1000.0, block_size=16, h_max=5):
+    return PQASettings(
+        sampling=SamplingSettings(sample_rate=sample_rate, block_size=block_size),
+        scenario=ScenarioSettings(fundamental_frequency_hz=50.0),
+        features=FeatureSettings(h_max=h_max),
+    )
+
+
+def csv_waveform(rows=43, sample_rate=1000.0, *, nonuniform_at=None):
+    headers = ["t", "V_L1", "V_L2", "V_L3", "I_L1", "I_L2", "I_L3", "I_N"]
+    lines = [",".join(headers)]
+    for index in range(rows):
+        timestamp = index / sample_rate
+        if index == nonuniform_at:
+            timestamp += 0.0002
+        values = [timestamp, 120, -60, -60, 10, -5, -5, 0.25]
+        lines.append(",".join(str(value) for value in values))
+    return "\n".join(lines)
+
+
+def test_file_source_csv_mapping_chunking_partial_and_reset(tmp_path):
+    path = tmp_path / "input.csv"
+    path.write_text(csv_waveform(), encoding="utf-8")
+    source = FileSource(path, file_settings())
+
+    blocks = []
+    while True:
+        block = source.next_block()
+        if block is None:
+            break
+        blocks.append(block)
+    assert [block.block_size for block in blocks] == [16, 16, 11]
+    assert [block.first_sample_index for block in blocks] == [0, 16, 32]
+    assert blocks[0].neutral_current[0] == pytest.approx(0.25)
+    assert not blocks[-1].voltage_l1.flags.writeable
+    assert source.next_block() is None
+
+    source.reset()
+    assert source.next_block().first_sample_index == 0
+
+
+def test_file_source_rejects_nonuniform_time_and_nyquist(tmp_path):
+    nonuniform = tmp_path / "nonuniform.csv"
+    nonuniform.write_text(
+        csv_waveform(nonuniform_at=10),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Nonuniform timestamps"):
+        FileSource(nonuniform, file_settings())
+
+    nyquist = tmp_path / "nyquist.csv"
+    nyquist.write_text(
+        csv_waveform(rows=1000, sample_rate=6000.0),
+        encoding="utf-8",
+    )
+    settings = PQASettings(
+        sampling=SamplingSettings(sample_rate=6000.0, block_size=512),
+        scenario=ScenarioSettings(fundamental_frequency_hz=60.0),
+        features=FeatureSettings(h_max=50),
+    )
+    with pytest.raises(ValueError, match="Nyquist requirement"):
+        FileSource(nyquist, settings)
+
+
+def test_file_source_json_requires_explicit_units_and_valid_channels(tmp_path):
+    path = tmp_path / "input.json"
+    channels = {
+        "V_L1": [120.0] * 20,
+        "V_L2": [-60.0] * 20,
+        "V_L3": [-60.0] * 20,
+        "I_L1": [10.0] * 20,
+        "I_L2": [-5.0] * 20,
+        "I_L3": [-5.0] * 20,
+    }
+    payload = {
+        "sample_rate": 1000,
+        "units": {"time": "s", "voltage": "V", "current": "A"},
+        "channels": channels,
+        "time": [index / 1000.0 for index in range(20)],
+        "session_start_time": 1700000000.0,
+    }
+    import json
+
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    source = FileSource(path, file_settings())
+    block = source.next_block()
+    assert block.block_size == 16
+    assert block.session_start_time == 1700000000.0
+    assert source.next_block().block_size == 4
+    assert source.next_block() is None
+
+    payload["units"]["voltage"] = "kV"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="JSON units"):
+        FileSource(path, file_settings())
+
+
+def test_file_source_comtrade_missing_dependency_is_informative(tmp_path, monkeypatch):
+    import sys
+
+    cfg = tmp_path / "record.cfg"
+    dat = tmp_path / "record.dat"
+    cfg.write_text("", encoding="utf-8")
+    dat.write_bytes(b"")
+    monkeypatch.setitem(sys.modules, "comtrade", None)
+    with pytest.raises(ImportError, match="pip install comtrade"):
+        FileSource(cfg, file_settings())
+
+
+def test_timed_amplitude_disturbance_is_additive_and_cycle_bounded():
+    event = TimedAmplitudeEvent(
+        start_seconds=1.0,
+        duration_seconds=1.0,
+        rms_fraction=0.5,
+    )
+    disturbance = AmplitudeDisturbance((event,))
+    n = np.arange(2500, dtype=np.float64)
+    delta = disturbance.apply(n, 1000.0, 50.0, 120.0, (0.0, -120.0, 120.0))
+    baseline = 120.0 * np.sqrt(2.0) * np.sin(2.0 * np.pi * 50.0 * n / 1000.0)
+    np.testing.assert_array_equal(delta[0][:1000], np.zeros(1000))
+    np.testing.assert_allclose(
+        delta[0][1000:2000],
+        -0.5 * baseline[1000:2000],
+        atol=1e-10,
+    )
+    np.testing.assert_array_equal(delta[0][2000:], np.zeros(500))
+
+    too_short = AmplitudeDisturbance((
+        TimedAmplitudeEvent(0.0, 0.01, 0.5),
+    ))
+    with pytest.raises(ValueError, match="at least one fundamental cycle"):
+        too_short.apply(np.arange(100.0), 1000.0, 50.0, 120.0, (0.0, -120.0, 120.0))
+
+
+def test_timed_unbalance_only_changes_configured_phase():
+    disturbance = UnbalanceDisturbance((
+        TimedUnbalanceEvent(
+            start_seconds=1.0,
+            duration_seconds=1.0,
+            magnitude_factors=(1.0, 0.8, 1.0),
+        ),
+    ))
+    n = np.arange(2500, dtype=np.float64)
+    l1, l2, l3 = disturbance.apply(
+        n, 1000.0, 50.0, 120.0, (0.0, -120.0, 120.0)
+    )
+    np.testing.assert_array_equal(l1, np.zeros_like(n))
+    np.testing.assert_array_equal(l3, np.zeros_like(n))
+    baseline_l2 = 120.0 * np.sqrt(2.0) * np.sin(
+        2.0 * np.pi * 50.0 * n / 1000.0 - 2.0 * np.pi / 3.0
+    )
+    np.testing.assert_allclose(l2[1000:2000], -0.2 * baseline_l2[1000:2000])
+
+
+def test_random_scenario_is_seeded_finite_and_trims_final_block():
+    settings = PQASettings(
+        sampling=SamplingSettings(sample_rate=1000.0, block_size=256),
+        scenario=ScenarioSettings(fundamental_frequency_hz=50.0),
+        features=FeatureSettings(h_max=5),
+    )
+    first = RandomScenarioSource(settings, duration_seconds=1.3, seed=9341)
+    second = RandomScenarioSource(settings, duration_seconds=1.3, seed=9341)
+    first_blocks = []
+    second_blocks = []
+    while (block := first.next_block()) is not None:
+        first_blocks.append(block)
+    while (block := second.next_block()) is not None:
+        second_blocks.append(block)
+
+    assert first.seed == 9341
+    assert first.session_metadata["random_seed"] == 9341
+    assert first.effective_harmonic_max == 5
+    assert sum(block.block_size for block in first_blocks) == 1300
+    assert first_blocks[-1].block_size == 20
+    assert [block.first_sample_index for block in first_blocks] == [
+        block.first_sample_index for block in second_blocks
+    ]
+    for left, right in zip(first_blocks, second_blocks):
+        np.testing.assert_array_equal(left.voltage_l1, right.voltage_l1)
+        np.testing.assert_array_equal(left.voltage_l2, right.voltage_l2)
+        np.testing.assert_array_equal(left.voltage_l3, right.voltage_l3)
+
+    first.reset()
+    repeated = []
+    while (block := first.next_block()) is not None:
+        repeated.append(block)
+    for left, right in zip(first_blocks, repeated):
+        np.testing.assert_array_equal(left.voltage_l1, right.voltage_l1)
+        np.testing.assert_array_equal(left.voltage_l2, right.voltage_l2)
+        np.testing.assert_array_equal(left.voltage_l3, right.voltage_l3)
