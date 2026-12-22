@@ -1,6 +1,12 @@
+import csv
+
 import numpy as np
 
+from pqa.app import bootstrap
 from pqa.engine_bridge.native_engine import NativeEngine
+from pqa.recording.session_log import SessionLog
+from pqa.sources.file_source import FileSource
+from pqa.sources.random_scenario import RandomScenarioSource
 from pqa.sources.generator import WaveformGenerator
 from pqa.domain.settings import PQASettings, SamplingSettings, ScenarioSettings
 
@@ -27,3 +33,84 @@ def test_generator_native_engine_end_to_end():
     assert block.block_size == 512
     assert batch.records
     assert all(np.isfinite(record.value) for record in batch.records)
+
+
+def test_bootstrap_factories_wire_fresh_engine_sources_and_session_logs(
+    tmp_path,
+    monkeypatch,
+):
+    settings = bootstrap.load_application_settings()
+    created_engines = []
+
+    class EngineStub:
+        def __init__(self, config):
+            self.config = config
+            created_engines.append(self)
+
+        def reset(self):
+            pass
+
+        def process(self, block):
+            raise AssertionError(
+                f"session should not be started in this factory test: {block!r}"
+            )
+
+        def flush(self):
+            raise AssertionError("session should not be started in this factory test")
+
+    monkeypatch.setattr(bootstrap, "NativeEngine", EngineStub)
+
+    csv_path = tmp_path / "input.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("t", "V_L1", "V_L2", "V_L3", "I_L1", "I_L2", "I_L3"))
+        for index in range(1000):
+            writer.writerow(
+                (
+                    index / settings.sampling.sample_rate,
+                    120.0,
+                    -60.0,
+                    -60.0,
+                    10.0,
+                    -5.0,
+                    -5.0,
+                )
+            )
+
+    file_session = bootstrap.create_session(
+        settings,
+        "file",
+        {"path": str(csv_path)},
+        log_directory=tmp_path / "logs",
+    )
+    random_session = bootstrap.create_session(
+        settings,
+        "random",
+        {"duration_seconds": "2.0", "seed": "24680"},
+        log_directory=tmp_path / "logs",
+    )
+    try:
+        assert isinstance(file_session.source, FileSource)
+        assert isinstance(random_session.source, RandomScenarioSource)
+        assert file_session.engine is created_engines[0]
+        assert random_session.engine is created_engines[1]
+        assert file_session.engine is not random_session.engine
+        assert all(isinstance(session.sink, SessionLog) for session in (file_session, random_session))
+        assert file_session.sink.path.parent == tmp_path / "logs"
+        assert random_session.source.seed == 24680
+        config = created_engines[0].config
+        assert set(config) == {
+            "nominal_frequency_hz",
+            "u_din",
+            "nominal_current",
+            "sample_rate",
+            "block_size",
+            "h_max",
+            "output_capacity",
+            "tracking_minimum_amplitude",
+            "thresholds",
+        }
+        assert config["thresholds"]["dip_fraction"] == settings.thresholds.dip_fraction
+    finally:
+        file_session.sink.close()
+        random_session.sink.close()

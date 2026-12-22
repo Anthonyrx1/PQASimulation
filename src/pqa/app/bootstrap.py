@@ -1,0 +1,252 @@
+"""Application composition root for configuration, sessions, and UI callbacks."""
+
+from __future__ import annotations
+
+import logging
+import queue
+import sys
+from collections.abc import Callable, Mapping
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from pqa.app.session import Session, SessionState
+from pqa.config.loader import load_settings
+from pqa.domain.ports import EnginePort, SinkPort
+from pqa.domain.settings import PQASettings
+from pqa.engine_bridge.native_engine import NativeEngine
+from pqa.recording.session_log import SessionLog
+from pqa.sources.file_source import FileSource
+from pqa.sources.random_scenario import RandomScenarioSource
+from pqa.ui.application import DesktopApplication
+
+
+_LOGGER = logging.getLogger("pqa")
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+
+
+def load_application_settings(config_dir: str | Path | None = None) -> PQASettings:
+    """Load validated settings from the repository config directory by default."""
+    location = Path(config_dir) if config_dir is not None else _REPOSITORY_ROOT / "config"
+    return load_settings(location)
+
+
+def build_engine_config(settings: PQASettings) -> dict[str, Any]:
+    """Translate domain settings into the native engine's public config keys."""
+    return {
+        "nominal_frequency_hz": settings.nominal.fundamental_frequency_hz,
+        "u_din": settings.nominal.voltage_rms_l_n,
+        "nominal_current": settings.nominal.current_rms,
+        "sample_rate": settings.sampling.sample_rate,
+        "block_size": settings.sampling.block_size,
+        "h_max": settings.features.h_max,
+        "output_capacity": settings.features.output_capacity,
+        "tracking_minimum_amplitude": (
+            settings.features.tracking_minimum_fraction_of_u_din
+            * settings.nominal.voltage_rms_l_n
+        ),
+        "thresholds": {
+            "dip_fraction": settings.thresholds.dip_fraction,
+            "swell_fraction": settings.thresholds.swell_fraction,
+            "interruption_fraction": settings.thresholds.interruption_fraction,
+            "hysteresis_fraction": settings.thresholds.hysteresis_fraction,
+        },
+    }
+
+
+def create_source(
+    settings: PQASettings,
+    mode: str,
+    options: Mapping[str, object] | None = None,
+) -> FileSource | RandomScenarioSource:
+    """Create the selected finite source from validated application settings."""
+    options = options or {}
+    if mode == "file":
+        path = str(options.get("path", "")).strip()
+        if not path:
+            raise ValueError("Select a waveform file before starting the session.")
+        return FileSource(path, settings)
+    if mode == "random":
+        try:
+            duration = float(options.get("duration_seconds", 2.0))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("Duration must be a positive number of seconds.") from exc
+        raw_seed = options.get("seed")
+        if raw_seed is None or str(raw_seed).strip() == "":
+            seed = None
+        else:
+            try:
+                seed = int(str(raw_seed).strip())
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("Seed must be an integer or left blank.") from exc
+            if str(raw_seed).strip() not in (str(seed), f"+{seed}"):
+                raise ValueError("Seed must be an integer or left blank.")
+        return RandomScenarioSource(settings, duration_seconds=duration, seed=seed)
+    raise ValueError(f"Unknown input mode: {mode!r}")
+
+
+def create_session(
+    settings: PQASettings,
+    mode: str,
+    options: Mapping[str, object] | None = None,
+    *,
+    log_directory: str | Path = "logs",
+    engine_factory: Callable[[dict[str, Any]], EnginePort] | None = None,
+    sink_factory: Callable[..., SinkPort] | None = None,
+) -> Session:
+    """Build a fresh source, native engine, and log sink for one session."""
+    source = create_source(settings, mode, options)
+    make_engine = engine_factory or NativeEngine
+    make_sink = sink_factory or SessionLog
+    engine = make_engine(build_engine_config(settings))
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    log_path = Path(log_directory) / f"session_{timestamp}.jsonl"
+    sink = make_sink(log_path, {"input_mode": mode})
+    return Session(source, engine, sink)
+
+
+def main() -> None:
+    """Start the desktop application without import-time GUI side effects."""
+    logging.basicConfig(
+        stream=sys.stderr,
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    try:
+        application = DesktopApplication()
+    except (ImportError, OSError, RuntimeError):
+        _LOGGER.exception("Unable to initialize the PQA application")
+        return
+    try:
+        settings = load_application_settings()
+    except (OSError, TypeError, ValueError) as exc:
+        _LOGGER.exception("Unable to load PQA configuration")
+        application.show_error("PQA startup error", str(exc))
+        application.destroy()
+        return
+
+    active_session: Session | None = None
+    poll_scheduled = False
+    close_requested = False
+    menu_requested = False
+    reported_session_error = False
+
+    def show_menu() -> None:
+        application.show_menu(start_session)
+
+    def start_session(mode: str, options: Mapping[str, str]) -> None:
+        nonlocal active_session, reported_session_error
+        if active_session is not None and active_session.is_alive:
+            application.show_error(
+                "Session is still running",
+                "Stop and finish the current session before starting another.",
+            )
+            return
+        try:
+            session = create_session(settings, mode, options)
+            session.start()
+        except (ImportError, OSError, OverflowError, RuntimeError, TypeError, ValueError) as exc:
+            _LOGGER.exception("Unable to start PQA session")
+            application.show_error("Unable to start session", str(exc))
+            return
+        active_session = session
+        reported_session_error = False
+        application.show_dashboard(
+            getattr(session.source, "session_metadata", {}),
+            on_stop=session.stop,
+            on_new_session=request_new_session,
+        )
+        schedule_poll()
+
+    def report_session_error(session: Session) -> None:
+        nonlocal reported_session_error
+        if session.state is SessionState.FAILED and not reported_session_error:
+            reported_session_error = True
+            error = session.error
+            _LOGGER.error(
+                "PQA session failed",
+                exc_info=(
+                    (type(error), error, error.__traceback__)
+                    if error is not None
+                    else None
+                ),
+            )
+            application.show_error(
+                "Session failed",
+                str(error) if error is not None else "An unknown session error occurred.",
+            )
+
+    def poll_session() -> None:
+        nonlocal poll_scheduled, active_session, menu_requested
+        poll_scheduled = False
+        session = active_session
+        if session is None:
+            if close_requested:
+                application.destroy()
+            return
+
+        dashboard = application.dashboard
+        while True:
+            try:
+                batch = session.ui_updates.get_nowait()
+            except queue.Empty:
+                break
+            if dashboard is not None:
+                dashboard.render(batch)
+            session.ui_updates.task_done()
+
+        if dashboard is not None:
+            dashboard.set_status(session.state.value)
+
+        if session.is_alive:
+            schedule_poll()
+            return
+
+        try:
+            session.join(timeout=0)
+        except RuntimeError:
+            report_session_error(session)
+
+        if close_requested:
+            application.destroy()
+            return
+        if menu_requested:
+            active_session = None
+            menu_requested = False
+            show_menu()
+
+    def schedule_poll() -> None:
+        nonlocal poll_scheduled
+        if not poll_scheduled:
+            poll_scheduled = True
+            application.root.after(50, poll_session)
+
+    def request_new_session() -> None:
+        nonlocal menu_requested
+        menu_requested = True
+        if active_session is None:
+            menu_requested = False
+            show_menu()
+        elif active_session.is_alive:
+            active_session.stop()
+            schedule_poll()
+        else:
+            poll_session()
+
+    def close_window() -> None:
+        nonlocal close_requested
+        close_requested = True
+        if active_session is None or not active_session.is_alive:
+            if active_session is not None:
+                try:
+                    active_session.join(timeout=0)
+                except RuntimeError:
+                    report_session_error(active_session)
+            application.destroy()
+            return
+        active_session.stop()
+        schedule_poll()
+
+    application.root.protocol("WM_DELETE_WINDOW", close_window)
+    show_menu()
+    application.run()
