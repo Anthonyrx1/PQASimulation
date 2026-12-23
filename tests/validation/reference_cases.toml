@@ -1,0 +1,66 @@
+[pure_sine]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+duration_cycles = 10
+rms_tolerance_relative = 0.001
+rms_tolerance_absolute = 0.002
+channel_amplitudes_rms = [120.0, 120.0, 120.0]
+phase_offsets_deg = [0.0, -120.0, 120.0]
+expected_rms = [120.0, 120.0, 120.0]
+
+[dc_offset_sine]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+dc_offset = 20.0
+ac_rms = 120.0
+duration_cycles = 10
+expected_rms = 121.655
+tolerance_relative = 0.001
+tolerance_absolute = 0.002
+
+[multi_harmonic]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+duration_cycles = 10
+fundamental_rms = 120.0
+third_harmonic_rms = 12.0
+fifth_harmonic_rms = 6.0
+expected_rms = 120.656
+tolerance_relative = 0.001
+tolerance_absolute = 0.002
+
+[single_phase_sag]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+duration_cycles = 10
+l1_rms = 60.0
+l2_rms = 120.0
+l3_rms = 120.0
+negative_sequence_ratio = 0.2000000000000000
+zero_sequence_ratio = 0.2000000000000000
+ratio_tolerance_absolute = 0.002
+
+[balanced_fortescue]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+duration_cycles = 10
+negative_sequence_ratio = 0.0
+zero_sequence_ratio = 0.0
+ratio_tolerance_absolute = 0.002
+
+[power_in_phase]
+sample_rate = 6000.0
+nominal_frequency_hz = 60.0
+u_din = 120.0
+voltage_rms = 120.0
+current_rms = 10.0
+expected_active_power = 3600.0
+expected_apparent_power = 3600.0
+expected_distortion_power = 0.0
+power_tolerance_relative = 0.002
+power_tolerance_absolute = 2.0
