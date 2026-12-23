@@ -9,8 +9,22 @@
 #include <array>
 #include <cmath>
 #include <stdexcept>
+#include <string>
+#include <algorithm>
 
 namespace pqa::engine {
+
+namespace {
+bool analyzer_enabled(const common::EngineConfig& config, const char* name) {
+    if (config.enabled_analyzers.empty()) {
+        return true;
+    }
+    return std::find(
+        config.enabled_analyzers.begin(),
+        config.enabled_analyzers.end(),
+        std::string(name)) != config.enabled_analyzers.end();
+}
+} // namespace
 
 Engine::Engine(common::EngineConfig config)
     : config_(config),
@@ -18,7 +32,8 @@ Engine::Engine(common::EngineConfig config)
           config.nominal_frequency_hz,
           config.sample_rate_hz,
           config.thresholds,
-          config.u_din_vrms_ln) {
+          config.u_din_vrms_ln),
+      flicker_(config, config.sample_rate_hz) {
     if (!std::isfinite(config.sample_rate_hz) || config.sample_rate_hz <= 0.0 ||
         !std::isfinite(config.nominal_frequency_hz) ||
         config.nominal_frequency_hz <= 0.0 ||
@@ -148,6 +163,18 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
                         voltage_event_output.events.begin(),
                         voltage_event_output.events.end());
 
+    if (analyzer_enabled(config_, "FLICKER")) {
+        common::AnalysisBatch flicker_output = flicker_.process(
+            input.voltage_l1,
+            input.voltage_l2,
+            input.voltage_l3,
+            input.first_sample_index);
+        batch.records.insert(
+            batch.records.end(),
+            flicker_output.records.begin(),
+            flicker_output.records.end());
+    }
+
     if (batch.records.size() >
         static_cast<std::size_t>(config_.output_capacity)) {
         batch.dropped_records =
@@ -165,12 +192,27 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
 }
 
 common::AnalysisBatch Engine::flush() {
-    return voltage_events_.flush();
+    common::AnalysisBatch batch = voltage_events_.flush();
+    if (analyzer_enabled(config_, "FLICKER")) {
+        common::AnalysisBatch flicker = flicker_.flush();
+        batch.records.insert(
+            batch.records.end(),
+            flicker.records.begin(),
+            flicker.records.end());
+        batch.events.insert(
+            batch.events.end(),
+            flicker.events.begin(),
+            flicker.events.end());
+        batch.dropped_records += flicker.dropped_records;
+        batch.flags = batch.flags | flicker.flags;
+    }
+    return batch;
 }
 
 void Engine::reset() {
     expected_next_index_.reset();
     voltage_events_.reset();
+    flicker_.reset();
 }
 
 }  // namespace pqa::engine

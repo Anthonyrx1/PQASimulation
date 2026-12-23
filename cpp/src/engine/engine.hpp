@@ -3,6 +3,7 @@
 #include "common/parameters.hpp"
 #include "common/outputs.hpp"
 #include "analysis/essential/voltage_events.hpp"
+#include "analysis/advanced/flicker.hpp"
 
 #include <optional>
 
@@ -32,6 +33,7 @@ private:
     common::EngineConfig config_;
     std::optional<std::int64_t> expected_next_index_;
     pqa::analysis::VoltageEventAnalyzer voltage_events_;
+    pqa::analysis::FlickerAnalyzer flicker_;
 };
 
 }  // namespace pqa::engine

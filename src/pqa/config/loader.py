@@ -17,6 +17,7 @@ from pqa.domain.settings import (
     ScenarioSettings,
     ThresholdSettings,
     FeatureSettings,
+    FlickerSettings,
 )
 
 
@@ -152,11 +153,21 @@ def load_feature_settings(path: str | Path) -> FeatureSettings:
             "HARMONICS",
             "UNBALANCE",
             "VOLTAGE_EVENTS",
+            "FLICKER",
             "POWER_ENERGY",
         ),
     )
     if isinstance(enabled, str):
         enabled = tuple(part.strip() for part in enabled.split(","))
+    flicker_table = table.get("flicker", data.get("flicker", {}))
+    if not isinstance(flicker_table, Mapping):
+        raise ValueError("flicker must be a TOML table")
+    flicker = FlickerSettings(
+        pst_interval_seconds=flicker_table.get("pst_interval_seconds", 600.0),
+        plt_window_seconds=flicker_table.get("plt_window_seconds", 7200.0),
+        nominal_voltage_v=flicker_table.get("nominal_voltage_v", 120.0),
+        nominal_frequency_hz=flicker_table.get("nominal_frequency_hz", 60.0),
+    )
     return FeatureSettings(
         enabled_analyzers=tuple(enabled),
         h_max=table.get("h_max", 50),
@@ -165,6 +176,7 @@ def load_feature_settings(path: str | Path) -> FeatureSettings:
             0.10,
         ),
         output_capacity=table.get("output_capacity", 1000),
+        flicker=flicker,
     )
 
 

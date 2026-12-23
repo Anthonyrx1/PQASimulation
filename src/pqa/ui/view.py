@@ -36,6 +36,8 @@ class TableView(ttk.Frame):
         ttk.Label(self, text=self.title, style="PqaTitle.TLabel").pack(
             anchor="w", pady=(0, 12)
         )
+        self.toolbar = ttk.Frame(self)
+        self.toolbar.pack(fill="x", pady=(0, 10))
         self.table = ttk.Treeview(
             self,
             columns=tuple(column[0] for column in columns),

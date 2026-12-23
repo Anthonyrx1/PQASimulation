@@ -3,3 +3,4 @@ C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\harmoni
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\unbalance.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\unbalance.obj
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\voltage_events.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\voltage_events.obj
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\power_energy.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\power_energy.obj
+C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\flicker.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\flicker.obj

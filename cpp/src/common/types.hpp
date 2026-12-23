@@ -28,6 +28,7 @@ enum class AnalyzerId : std::uint8_t {
     Unbalance,
     VoltageEvents,
     Frequency,
+    Flicker,
     PowerEnergy
 };
 
@@ -52,7 +53,9 @@ enum class QuantityId : std::uint8_t {
     ActiveEnergy,
     ImportEnergy,
     ExportEnergy,
-    ReactiveEnergy
+    ReactiveEnergy,
+    FlickerPst,
+    FlickerPlt
 };
 
 inline constexpr QualityFlags operator|(QualityFlags lhs, QualityFlags rhs) noexcept {

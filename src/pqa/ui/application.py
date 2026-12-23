@@ -7,6 +7,7 @@ from tkinter import Tk, messagebox, ttk
 
 from pqa.ui.dashboard import Dashboard
 from pqa.ui.menu import StartupMenu, StartCallback
+from pqa.domain.settings import PQASettings
 
 
 class DesktopApplication:
@@ -54,6 +55,10 @@ class DesktopApplication:
     def show_menu(self, on_start: StartCallback) -> None:
         self._replace_screen()
         self.dashboard = None
+        try:
+            self.root.config(menu="")
+        except Exception:
+            pass
         self._screen = StartupMenu(self.root, on_start)
         self._screen.pack(fill="both", expand=True)
 
@@ -62,9 +67,18 @@ class DesktopApplication:
         metadata: Mapping[str, object],
         on_stop: Callable[[], None],
         on_new_session: Callable[[], None],
+        settings: PQASettings | None = None,
+        on_exit: Callable[[], None] | None = None,
     ) -> Dashboard:
         self._replace_screen()
-        dashboard = Dashboard(self.root, metadata, on_stop, on_new_session)
+        dashboard = Dashboard(
+            self.root,
+            metadata,
+            on_stop,
+            on_new_session,
+            settings,
+            on_exit,
+        )
         self.dashboard = dashboard
         self._screen = dashboard
         dashboard.pack(fill="both", expand=True)

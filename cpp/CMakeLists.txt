@@ -46,6 +46,7 @@ add_library(pqa_analysis
     src/analysis/essential/unbalance.cpp
     src/analysis/essential/voltage_events.cpp
     src/analysis/advanced/power_energy.cpp
+    src/analysis/advanced/flicker.cpp
 )
 target_include_directories(pqa_analysis PUBLIC src)
 target_link_libraries(pqa_analysis PUBLIC pqa_common pqa_dsp)

@@ -166,17 +166,45 @@ class ThresholdSettings:
 
 
 @dataclass(frozen=True, slots=True)
+class FlickerSettings:
+    pst_interval_seconds: float = 600.0
+    plt_window_seconds: float = 7200.0
+    nominal_voltage_v: float = 120.0
+    nominal_frequency_hz: float = 60.0
+
+    def __post_init__(self) -> None:
+        pst = _finite_float(self.pst_interval_seconds, "pst_interval_seconds")
+        plt = _finite_float(self.plt_window_seconds, "plt_window_seconds")
+        voltage = _finite_float(self.nominal_voltage_v, "nominal_voltage_v")
+        frequency = _finite_float(self.nominal_frequency_hz, "nominal_frequency_hz")
+        if pst <= 0:
+            raise ValueError("pst_interval_seconds must be positive")
+        if plt < pst:
+            raise ValueError("plt_window_seconds must be at least pst_interval_seconds")
+        if voltage <= 0:
+            raise ValueError("nominal_voltage_v must be positive")
+        if frequency <= 0:
+            raise ValueError("nominal_frequency_hz must be positive")
+        object.__setattr__(self, "pst_interval_seconds", pst)
+        object.__setattr__(self, "plt_window_seconds", plt)
+        object.__setattr__(self, "nominal_voltage_v", voltage)
+        object.__setattr__(self, "nominal_frequency_hz", frequency)
+
+
+@dataclass(frozen=True, slots=True)
 class FeatureSettings:
     enabled_analyzers: Tuple[str, ...] = (
         "VOLTS_AMPS_HERTZ",
         "HARMONICS",
         "UNBALANCE",
         "VOLTAGE_EVENTS",
+        "FLICKER",
         "POWER_ENERGY",
     )
     h_max: int = 50
     tracking_minimum_fraction_of_u_din: float = 0.10
     output_capacity: int = 1000
+    flicker: FlickerSettings = field(default_factory=FlickerSettings)
 
     def __post_init__(self) -> None:
         analyzers = tuple(str(name).upper() for name in self.enabled_analyzers)
@@ -198,6 +226,8 @@ class FeatureSettings:
             raise ValueError("output_capacity must be an integer")
         if self.output_capacity <= 0:
             raise ValueError("output_capacity must be positive")
+        if not isinstance(self.flicker, FlickerSettings):
+            raise TypeError("flicker must be FlickerSettings")
         object.__setattr__(self, "enabled_analyzers", analyzers)
         object.__setattr__(self, "tracking_minimum_fraction_of_u_din", tracking)
 

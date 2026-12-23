@@ -12,6 +12,7 @@ struct ElectricalMeasurement {
     double current_l2_rms;
     double current_l3_rms;
     double frequency_hz;
+    bool frequency_locked;
 };
 
 ElectricalMeasurement analyze_v_i_hz(

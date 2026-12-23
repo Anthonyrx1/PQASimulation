@@ -34,7 +34,8 @@ ElectricalMeasurement analyze_v_i_hz(
     return {
         v1.rms, v2.rms, v3.rms,
         i1.rms, i2.rms, i3.rms,
-        frequency.locked ? frequency.frequency_hz : nominal_frequency_hz
+        frequency.locked ? frequency.frequency_hz : nominal_frequency_hz,
+        frequency.locked
     };
 }
 
@@ -76,6 +77,20 @@ common::AnalysisBatch volts_amps_hertz_batch(
             common::QualityFlags::None
         });
     }
+    // Frequency is derived from L1 voltage only. The result is intentionally
+    // reported on ChannelId::L1 rather than as a three-phase composite.
+    batch.records.push_back(common::Record{
+        common::AnalyzerId::Frequency,
+        common::QuantityId::FundamentalFrequency,
+        common::ChannelId::L1,
+        std::nullopt,
+        measurement.frequency_hz,
+        start_sample_index,
+        voltage_l1.size(),
+        measurement.frequency_locked
+            ? common::QualityFlags::None
+            : common::QualityFlags::TrackingLost
+    });
     return batch;
 }
 

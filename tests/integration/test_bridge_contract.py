@@ -42,6 +42,17 @@ def test_native_engine_process_and_flush_contract():
             "interruption_fraction": 0.10,
             "hysteresis_fraction": 0.02,
         },
+        "enabled_analyzers": [
+            "VOLTS_AMPS_HERTZ",
+            "FREQUENCY",
+            "FLICKER",
+        ],
+        "flicker": {
+            "pst_interval_seconds": 600.0,
+            "plt_window_seconds": 7200.0,
+            "nominal_voltage_v": 120.0,
+            "nominal_frequency_hz": 60.0,
+        },
     })
     batch = engine.process(make_block())
     assert batch.records

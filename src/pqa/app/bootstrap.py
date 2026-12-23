@@ -41,6 +41,7 @@ def build_engine_config(settings: PQASettings) -> dict[str, Any]:
         "block_size": settings.sampling.block_size,
         "h_max": settings.features.h_max,
         "output_capacity": settings.features.output_capacity,
+        "enabled_analyzers": list(settings.features.enabled_analyzers),
         "tracking_minimum_amplitude": (
             settings.features.tracking_minimum_fraction_of_u_din
             * settings.nominal.voltage_rms_l_n
@@ -50,6 +51,12 @@ def build_engine_config(settings: PQASettings) -> dict[str, Any]:
             "swell_fraction": settings.thresholds.swell_fraction,
             "interruption_fraction": settings.thresholds.interruption_fraction,
             "hysteresis_fraction": settings.thresholds.hysteresis_fraction,
+        },
+        "flicker": {
+            "pst_interval_seconds": settings.features.flicker.pst_interval_seconds,
+            "plt_window_seconds": settings.features.flicker.plt_window_seconds,
+            "nominal_voltage_v": settings.features.flicker.nominal_voltage_v,
+            "nominal_frequency_hz": settings.features.flicker.nominal_frequency_hz,
         },
     }
 
@@ -155,6 +162,8 @@ def main() -> None:
             getattr(session.source, "session_metadata", {}),
             on_stop=session.stop,
             on_new_session=request_new_session,
+            settings=settings,
+            on_exit=close_window,
         )
         schedule_poll()
 

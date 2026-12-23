@@ -5,6 +5,7 @@ import pytest
 
 from pqa.config.loader import load_settings, load_toml
 from pqa.domain.settings import (
+    FlickerSettings,
     HarmonicSettings,
     NominalSettings,
     PQASettings,
@@ -71,3 +72,12 @@ def test_missing_required_sampling_value_is_rejected(tmp_path):
 
     with pytest.raises(ValueError, match="requires sample_rate and block_size"):
         load_sampling_settings(path)
+
+
+def test_flicker_settings_are_loaded_and_validated():
+    settings = load_settings(CONFIG_DIR)
+    assert "FLICKER" in settings.features.enabled_analyzers
+    assert settings.features.flicker.pst_interval_seconds == 600.0
+    assert settings.features.flicker.plt_window_seconds == 7200.0
+    with pytest.raises(ValueError, match="pst_interval_seconds"):
+        FlickerSettings(pst_interval_seconds=0.0)

@@ -317,6 +317,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\unbalance.cpp" />
     <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\voltage_events.cpp" />
     <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\power_energy.cpp" />
+    <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\flicker.cpp" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

@@ -83,6 +83,7 @@ const char* analyzer_name(pqa::common::AnalyzerId analyzer) {
         case pqa::common::AnalyzerId::Unbalance: return "UNBALANCE";
         case pqa::common::AnalyzerId::VoltageEvents: return "VOLTAGE_EVENTS";
         case pqa::common::AnalyzerId::Frequency: return "FREQUENCY";
+        case pqa::common::AnalyzerId::Flicker: return "FLICKER";
         case pqa::common::AnalyzerId::PowerEnergy: return "POWER_ENERGY";
     }
     throw std::logic_error("unknown analyzer");
@@ -111,6 +112,8 @@ const char* quantity_name(pqa::common::QuantityId quantity) {
         case pqa::common::QuantityId::ImportEnergy: return "IMPORT_ENERGY";
         case pqa::common::QuantityId::ExportEnergy: return "EXPORT_ENERGY";
         case pqa::common::QuantityId::ReactiveEnergy: return "REACTIVE_ENERGY";
+        case pqa::common::QuantityId::FlickerPst: return "FLICKER_PST";
+        case pqa::common::QuantityId::FlickerPlt: return "FLICKER_PLT";
     }
     throw std::logic_error("unknown quantity");
 }
@@ -278,6 +281,30 @@ PYBIND11_MODULE(_native, module) {
                 *config_double(thresholds, "interruption_fraction", 0.10);
             native_config.thresholds.hysteresis_fraction =
                 *config_double(thresholds, "hysteresis_fraction", 0.02);
+        }
+        if (config.contains(py::str("flicker"))) {
+            py::dict flicker = py::cast<py::dict>(config["flicker"]);
+            native_config.flicker.pst_interval_seconds =
+                *config_double(flicker, "pst_interval_seconds", 600.0);
+            native_config.flicker.plt_window_seconds =
+                *config_double(flicker, "plt_window_seconds", 7200.0);
+            native_config.flicker.nominal_voltage_v =
+                *config_double(flicker, "nominal_voltage_v", 120.0);
+            native_config.flicker.nominal_frequency_hz =
+                *config_double(flicker, "nominal_frequency_hz", 60.0);
+            if (native_config.flicker.pst_interval_seconds <= 0.0 ||
+                native_config.flicker.plt_window_seconds <= 0.0) {
+                throw py::value_error("flicker intervals must be positive");
+            }
+        }
+        if (config.contains(py::str("enabled_analyzers"))) {
+            py::sequence enabled = py::cast<py::sequence>(
+                config["enabled_analyzers"]);
+            native_config.enabled_analyzers.reserve(enabled.size());
+            for (py::handle analyzer : enabled) {
+                native_config.enabled_analyzers.push_back(
+                    py::cast<std::string>(analyzer));
+            }
         }
         return std::make_unique<NativeEngineWrapper>(native_config);
     });

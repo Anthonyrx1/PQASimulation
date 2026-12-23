@@ -2,6 +2,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
+#include <vector>
 
 namespace pqa::common {
 
@@ -10,6 +12,14 @@ struct ThresholdConfig {
     double swell_fraction{1.10};
     double interruption_fraction{0.10};
     double hysteresis_fraction{0.02};
+};
+
+struct FlickerConfig {
+    // The standard observation window is 600 s. Shorter values are diagnostic.
+    double pst_interval_seconds{600.0};
+    double plt_window_seconds{7200.0};
+    double nominal_voltage_v{120.0};
+    double nominal_frequency_hz{60.0};
 };
 
 struct EngineConfig {
@@ -22,6 +32,8 @@ struct EngineConfig {
     double tracking_minimum_amplitude{12.0};
     double output_capacity{1000};
     ThresholdConfig thresholds{};
+    FlickerConfig flicker{};
+    std::vector<std::string> enabled_analyzers{};
 };
 
 }  // namespace pqa::common

@@ -16,6 +16,9 @@
     <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\power_energy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\flicker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\CMakeLists.txt" />
