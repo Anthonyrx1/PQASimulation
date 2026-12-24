@@ -4,6 +4,7 @@ from typing import Any
 
 from pqa.domain.results import (
     AnalysisBatch,
+    AnalysisCapture,
     AnalysisEvent,
     AnalysisRecord,
     AnalyzerId,
@@ -74,6 +75,11 @@ def _copy_batch(payload: dict[str, Any]) -> AnalysisBatch:
             global_start_sample_index=int(record["global_start_sample_index"]),
             sample_count=int(record["sample_count"]),
             flags=QualityFlags(int(record["flags"])),
+            frequency_hz=(
+                float(record["frequency_hz"])
+                if record.get("frequency_hz") is not None
+                else None
+            ),
         )
         for record in payload["records"]
     )
@@ -93,9 +99,22 @@ def _copy_batch(payload: dict[str, Any]) -> AnalysisBatch:
         )
         for event in payload["events"]
     )
+    captures = tuple(
+        AnalysisCapture(
+            analyzer=_enum_by_name(AnalyzerId, str(capture["analyzer"])),
+            kind=_enum_by_name(EventKind, str(capture["kind"])),
+            channel=_enum_by_name(ChannelId, str(capture["channel"])),
+            start_sample_index=int(capture["start_sample_index"]),
+            trigger_sample_index=int(capture["trigger_sample_index"]),
+            sample_rate=float(capture["sample_rate"]),
+            samples=tuple(float(value) for value in capture["samples"]),
+        )
+        for capture in payload.get("captures", ())
+    )
     return AnalysisBatch(
         records=records,
         events=events,
         dropped_records=int(payload["dropped_records"]),
         flags=QualityFlags(int(payload["flags"])),
+        captures=captures,
     )

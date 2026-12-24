@@ -36,6 +36,12 @@ class SetupView(ttk.Frame):
             ("Swell fraction", str(settings.thresholds.swell_fraction)),
             ("Interruption fraction", str(settings.thresholds.interruption_fraction)),
             ("Hysteresis fraction", str(settings.thresholds.hysteresis_fraction)),
+            ("Transient fraction", str(settings.thresholds.transient_fraction)),
+            ("Inrush multiplier", str(settings.thresholds.inrush_multiplier)),
+            ("Signaling frequencies", ", ".join(
+                f"{frequency:g} Hz"
+                for frequency in settings.features.signaling_frequencies_hz
+            )),
             ("Enabled analyzers", ", ".join(settings.features.enabled_analyzers)),
         )
         for setting, value in rows:

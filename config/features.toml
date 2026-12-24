@@ -1,8 +1,9 @@
 [features]
-enabled_analyzers = ["VOLTS_AMPS_HERTZ", "HARMONICS", "UNBALANCE", "VOLTAGE_EVENTS", "FLICKER", "POWER_ENERGY"]
+enabled_analyzers = ["VOLTS_AMPS_HERTZ", "HARMONICS", "UNBALANCE", "VOLTAGE_EVENTS", "FLICKER", "TRANSIENTS", "INRUSH", "MAINS_SIGNALING", "POWER_ENERGY"]
 h_max = 50
 tracking_minimum_fraction_of_u_din = 0.10
 output_capacity = 1000
+signaling_frequencies_hz = [1000.0]
 
 [flicker]
 # Standard Pst observation interval. Shorter values are diagnostic and incomplete.

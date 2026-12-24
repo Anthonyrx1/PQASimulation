@@ -20,6 +20,9 @@ class AnalyzerId(str, Enum):
     VOLTAGE_EVENTS = "VOLTAGE_EVENTS"
     FREQUENCY = "FREQUENCY"
     FLICKER = "FLICKER"
+    TRANSIENTS = "TRANSIENTS"
+    INRUSH = "INRUSH"
+    MAINS_SIGNALING = "MAINS_SIGNALING"
     POWER_ENERGY = "POWER_ENERGY"
 
 
@@ -32,6 +35,7 @@ class QuantityId(str, Enum):
     FUNDAMENTAL_FREQUENCY = "FUNDAMENTAL_FREQUENCY"
     FLICKER_PST = "FLICKER_PST"
     FLICKER_PLT = "FLICKER_PLT"
+    MAINS_SIGNALING_VOLTAGE = "MAINS_SIGNALING_VOLTAGE"
     HARMONIC_MAGNITUDE = "HARMONIC_MAGNITUDE"
     THD = "THD"
     POSITIVE_SEQUENCE_RATIO = "POSITIVE_SEQUENCE_RATIO"
@@ -60,6 +64,8 @@ class EventKind(str, Enum):
     DIP = "DIP"
     SWELL = "SWELL"
     INTERRUPTION = "INTERRUPTION"
+    TRANSIENT = "TRANSIENT"
+    INRUSH = "INRUSH"
 
 
 class EventStatus(str, Enum):
@@ -78,6 +84,18 @@ class AnalysisRecord:
     global_start_sample_index: int
     sample_count: int
     flags: QualityFlags
+    frequency_hz: Optional[float] = None
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisCapture:
+    analyzer: AnalyzerId
+    kind: EventKind
+    channel: ChannelId
+    start_sample_index: int
+    trigger_sample_index: int
+    sample_rate: float
+    samples: Tuple[float, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,3 +116,4 @@ class AnalysisBatch:
     events: Tuple[AnalysisEvent, ...]
     dropped_records: int
     flags: QualityFlags
+    captures: Tuple[AnalysisCapture, ...] = ()

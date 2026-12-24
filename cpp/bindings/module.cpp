@@ -84,6 +84,9 @@ const char* analyzer_name(pqa::common::AnalyzerId analyzer) {
         case pqa::common::AnalyzerId::VoltageEvents: return "VOLTAGE_EVENTS";
         case pqa::common::AnalyzerId::Frequency: return "FREQUENCY";
         case pqa::common::AnalyzerId::Flicker: return "FLICKER";
+        case pqa::common::AnalyzerId::Transients: return "TRANSIENTS";
+        case pqa::common::AnalyzerId::Inrush: return "INRUSH";
+        case pqa::common::AnalyzerId::MainsSignaling: return "MAINS_SIGNALING";
         case pqa::common::AnalyzerId::PowerEnergy: return "POWER_ENERGY";
     }
     throw std::logic_error("unknown analyzer");
@@ -114,6 +117,7 @@ const char* quantity_name(pqa::common::QuantityId quantity) {
         case pqa::common::QuantityId::ReactiveEnergy: return "REACTIVE_ENERGY";
         case pqa::common::QuantityId::FlickerPst: return "FLICKER_PST";
         case pqa::common::QuantityId::FlickerPlt: return "FLICKER_PLT";
+        case pqa::common::QuantityId::MainsSignalingVoltage: return "MAINS_SIGNALING_VOLTAGE";
     }
     throw std::logic_error("unknown quantity");
 }
@@ -142,6 +146,9 @@ py::dict batch_to_dict(const pqa::common::AnalysisBatch& batch) {
         item["global_start_sample_index"] = record.global_start_sample_index;
         item["sample_count"] = record.sample_count;
         item["flags"] = static_cast<std::uint32_t>(record.flags);
+        item["frequency_hz"] = record.frequency_hz.has_value()
+            ? py::cast(*record.frequency_hz)
+            : py::none();
         records.append(item);
     }
 
@@ -152,7 +159,11 @@ py::dict batch_to_dict(const pqa::common::AnalysisBatch& batch) {
             ? "DIP"
             : event.kind == pqa::common::EventKind::Swell
                 ? "SWELL"
-                : "INTERRUPTION";
+                : event.kind == pqa::common::EventKind::Interruption
+                    ? "INTERRUPTION"
+                    : event.kind == pqa::common::EventKind::Transient
+                        ? "TRANSIENT"
+                        : "INRUSH";
         py::list channels;
         if ((event.affected_channels & 1U) != 0) channels.append("L1");
         if ((event.affected_channels & 2U) != 0) channels.append("L2");
@@ -178,6 +189,25 @@ py::dict batch_to_dict(const pqa::common::AnalysisBatch& batch) {
     result["events"] = events;
     result["dropped_records"] = batch.dropped_records;
     result["flags"] = static_cast<std::uint32_t>(batch.flags);
+    py::list captures;
+    for (const pqa::common::CaptureRecord& capture : batch.captures) {
+        py::dict item;
+        item["analyzer"] = analyzer_name(capture.analyzer);
+        item["kind"] = capture.kind == pqa::common::EventKind::Transient
+            ? "TRANSIENT"
+            : "INRUSH";
+        item["channel"] = channel_name(capture.channel);
+        item["start_sample_index"] = capture.start_sample_index;
+        item["trigger_sample_index"] = capture.trigger_sample_index;
+        item["sample_rate"] = capture.sample_rate;
+        py::list samples;
+        for (double sample : capture.samples) {
+            samples.append(sample);
+        }
+        item["samples"] = samples;
+        captures.append(item);
+    }
+    result["captures"] = captures;
     return result;
 }
 
@@ -281,6 +311,10 @@ PYBIND11_MODULE(_native, module) {
                 *config_double(thresholds, "interruption_fraction", 0.10);
             native_config.thresholds.hysteresis_fraction =
                 *config_double(thresholds, "hysteresis_fraction", 0.02);
+            native_config.thresholds.transient_fraction =
+                *config_double(thresholds, "transient_fraction", 0.20);
+            native_config.thresholds.inrush_multiplier =
+                *config_double(thresholds, "inrush_multiplier", 2.0);
         }
         if (config.contains(py::str("flicker"))) {
             py::dict flicker = py::cast<py::dict>(config["flicker"]);
@@ -304,6 +338,17 @@ PYBIND11_MODULE(_native, module) {
             for (py::handle analyzer : enabled) {
                 native_config.enabled_analyzers.push_back(
                     py::cast<std::string>(analyzer));
+            }
+        }
+        if (config.contains(py::str("signaling_frequencies_hz"))) {
+            py::sequence frequencies = py::cast<py::sequence>(
+                config["signaling_frequencies_hz"]);
+            native_config.mains_signaling.signaling_frequencies_hz.clear();
+            native_config.mains_signaling.signaling_frequencies_hz.reserve(
+                frequencies.size());
+            for (py::handle frequency : frequencies) {
+                native_config.mains_signaling.signaling_frequencies_hz.push_back(
+                    py::cast<double>(frequency));
             }
         }
         return std::make_unique<NativeEngineWrapper>(native_config);

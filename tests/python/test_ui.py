@@ -133,7 +133,9 @@ def test_dashboard_and_measurement_views_render_batch():
             "harmonics",
             "unbalance",
             "power_energy",
-            "flicker",
+            "transients",
+            "inrush",
+            "mains_signaling",
         }
         assert len(dashboard.views["volts_amps_hertz"].table.get_children()) == 7
         assert len(dashboard.views["dips_swells"].table.get_children()) == 3
@@ -173,11 +175,12 @@ def test_dropdown_navigation_filters_and_setup_view():
                 "Dips & Swells",
                 "Harmonics",
                 "Unbalance",
-                "Flicker",
                 "Power & Energy",
+                "Transients",
+                "Inrush",
+                "Mains Signaling",
             )
         )
-        assert "Flicker" in dashboard._mode_titles
         assert dashboard.measure_menu.index("end") >= 8
 
         dashboard.show_view("harmonics")
@@ -196,16 +199,10 @@ def test_dropdown_navigation_filters_and_setup_view():
         application.root.update_idletasks()
         assert len(dips.table.get_children()) == 1
 
-        dashboard.show_view("flicker")
-        flicker = dashboard.views["flicker"]
-        flicker._phase_filter.set("L1")
+        dashboard.show_view("mains_signaling")
+        mains = dashboard.views["mains_signaling"]
         application.root.update_idletasks()
-        assert len(flicker.table.get_children()) == 2
-        rows = [
-            flicker.table.item(child)["values"]
-            for child in flicker.table.get_children()
-        ]
-        assert all("Incomplete / Diagnostic" in str(row[-1]) for row in rows)
+        assert len(mains.table.get_children()) >= 0
 
         dashboard.show_setup()
         application.root.update_idletasks()

@@ -19,6 +19,15 @@
     <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\flicker.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\transients.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\inrush.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\specialized\mains_signaling.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\cpp\CMakeLists.txt" />

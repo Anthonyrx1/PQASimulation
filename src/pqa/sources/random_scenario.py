@@ -15,6 +15,14 @@ from pqa.sources.disturbances.amplitude import (
     TimedAmplitudeEvent,
 )
 from pqa.sources.disturbances.base import Disturbance
+from pqa.sources.disturbances.base import CurrentDisturbance
+from pqa.sources.disturbances.transient import (
+    CurrentInrushDisturbance,
+    SignalingCarrierDisturbance,
+    TimedInrushEvent,
+    TimedTransientEvent,
+    TransientDisturbance,
+)
 from pqa.sources.disturbances.harmonics import HarmonicDisturbance
 from pqa.sources.disturbances.unbalance import (
     TimedUnbalanceEvent,
@@ -79,10 +87,12 @@ class RandomScenarioSource:
                 )
 
         disturbances = self._create_disturbances(event_count)
+        current_disturbances = self._create_current_disturbances()
         self._generator = WaveformGenerator(
             settings,
             disturbances=disturbances,
             session_start_time=self._session_start_time,
+            current_disturbances=current_disturbances,
         )
         self._generated_samples = 0
 
@@ -236,7 +246,58 @@ class RandomScenarioSource:
             disturbances.append(
                 HarmonicDisturbance(order, ratio, phase)
             )
+        if "TRANSIENTS" in self.settings.features.enabled_analyzers:
+            start_cycle = int(self._rng.integers(2, max(2, total_cycles - 2)))
+            start_seconds = start_cycle * self._cycle_samples / self.settings.sampling.sample_rate
+            duration_seconds = min(
+                0.02,
+                max(0.0, self.duration_seconds - start_seconds),
+            )
+            if duration_seconds > 0:
+                disturbances.append(
+                    TransientDisturbance(
+                        (
+                            TimedTransientEvent(
+                                start_seconds=start_seconds,
+                                duration_seconds=duration_seconds,
+                                peak_fraction=0.35,
+                            ),
+                        )
+                    )
+                )
+        if "MAINS_SIGNALING" in self.settings.features.enabled_analyzers:
+            disturbances.append(
+                SignalingCarrierDisturbance(
+                    self.settings.features.signaling_frequencies_hz
+                )
+            )
         return tuple(disturbances)
+
+    def _create_current_disturbances(self) -> tuple[CurrentDisturbance, ...]:
+        if "INRUSH" not in self.settings.features.enabled_analyzers:
+            return ()
+        total_cycles = self._sample_count // self._cycle_samples
+        if total_cycles < 12:
+            return ()
+        start_cycle = int(self._rng.integers(2, max(2, total_cycles - 10)))
+        start_seconds = start_cycle * self._cycle_samples / self.settings.sampling.sample_rate
+        duration_seconds = min(
+            10.0 / self.settings.scenario.fundamental_frequency_hz,
+            max(0.0, self.duration_seconds - start_seconds),
+        )
+        if duration_seconds <= 0:
+            return ()
+        return (
+            CurrentInrushDisturbance(
+                (
+                    TimedInrushEvent(
+                        start_seconds=start_seconds,
+                        duration_seconds=duration_seconds,
+                        surge_multiplier=4.0,
+                    ),
+                )
+            ),
+        )
 
 
 RandomScenario = RandomScenarioSource

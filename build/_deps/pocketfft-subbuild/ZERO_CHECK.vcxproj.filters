@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\0f86572bbc9423d6ea300f6ad66a4cea\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{CEE12849-FA33-321D-B9E5-4CA8602215B9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

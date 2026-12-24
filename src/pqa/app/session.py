@@ -36,6 +36,8 @@ class Session:
         self.engine = engine
         self.sink = sink
         self.ui_updates: queue.Queue[AnalysisBatch] = queue.Queue(maxsize=16)
+        self.capture_updates: queue.Queue[AnalysisBatch] = queue.Queue(maxsize=64)
+        self.dropped_capture_updates = 0
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
         self._state = SessionState.NEW
@@ -138,7 +140,17 @@ class Session:
                     self._state = SessionState.STOPPED
 
     def _publish(self, batch: AnalysisBatch) -> None:
-        if not (batch.records or batch.events or batch.dropped_records or batch.flags):
+        if not (
+            batch.records
+            or batch.events
+            or batch.captures
+            or batch.dropped_records
+            or batch.flags
+        ):
+            return
+        if batch.events or batch.captures:
+            self._publish_capture_queue(batch)
+        if not (batch.records or batch.dropped_records or batch.flags):
             return
         while True:
             try:
@@ -152,3 +164,17 @@ class Session:
                 else:
                     self.ui_updates.task_done()
                     self._dropped_ui_updates += 1
+
+    def _publish_capture_queue(self, batch: AnalysisBatch) -> None:
+        while True:
+            try:
+                self.capture_updates.put_nowait(batch)
+                return
+            except queue.Full:
+                try:
+                    self.capture_updates.get_nowait()
+                except queue.Empty:
+                    continue
+                else:
+                    self.capture_updates.task_done()
+                    self.dropped_capture_updates += 1

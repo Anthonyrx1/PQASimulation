@@ -51,7 +51,10 @@ def build_engine_config(settings: PQASettings) -> dict[str, Any]:
             "swell_fraction": settings.thresholds.swell_fraction,
             "interruption_fraction": settings.thresholds.interruption_fraction,
             "hysteresis_fraction": settings.thresholds.hysteresis_fraction,
+            "transient_fraction": settings.thresholds.transient_fraction,
+            "inrush_multiplier": settings.thresholds.inrush_multiplier,
         },
+        "signaling_frequencies_hz": list(settings.features.signaling_frequencies_hz),
         "flicker": {
             "pst_interval_seconds": settings.features.flicker.pst_interval_seconds,
             "plt_window_seconds": settings.features.flicker.plt_window_seconds,
@@ -203,6 +206,14 @@ def main() -> None:
             if dashboard is not None:
                 dashboard.render(batch)
             session.ui_updates.task_done()
+        while True:
+            try:
+                capture_batch = session.capture_updates.get_nowait()
+            except queue.Empty:
+                break
+            if dashboard is not None:
+                dashboard.render(capture_batch)
+            session.capture_updates.task_done()
 
         if dashboard is not None:
             dashboard.set_status(session.state.value)

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/pocketfft-populate"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/0f86572bbc9423d6ea300f6ad66a4cea/pocketfft-populate.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/b19972cb3e7ac56ac502c7f3879b04d1/pocketfft-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pocketfft-subbuild/CMakeFiles/3d747204aea2a6e551ecf4384133e2ea/pocketfft-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"pocketfft-populate"
+		],
+		"name" : "pocketfft-populate"
+	}
+}

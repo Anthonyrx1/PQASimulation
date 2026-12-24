@@ -33,7 +33,10 @@ Engine::Engine(common::EngineConfig config)
           config.sample_rate_hz,
           config.thresholds,
           config.u_din_vrms_ln),
-      flicker_(config, config.sample_rate_hz) {
+      flicker_(config, config.sample_rate_hz),
+      transients_(config),
+      inrush_(config),
+      mains_signaling_(config) {
     if (!std::isfinite(config.sample_rate_hz) || config.sample_rate_hz <= 0.0 ||
         !std::isfinite(config.nominal_frequency_hz) ||
         config.nominal_frequency_hz <= 0.0 ||
@@ -86,24 +89,27 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
 
     batch.records.reserve(static_cast<std::size_t>(config_.output_capacity));
 
-    common::AnalysisBatch electrical = pqa::analysis::volts_amps_hertz_batch(
-        input.voltage_l1, input.voltage_l2, input.voltage_l3,
-        input.current_l1, input.current_l2, input.current_l3,
-        config_.sample_rate_hz,
-        config_.nominal_frequency_hz,
-        config_.tracking_minimum_amplitude,
-        input.first_sample_index);
-    batch.records.insert(batch.records.end(),
-                         electrical.records.begin(), electrical.records.end());
-
-    const pqa::analysis::SymmetricalComponents unbalance =
-        pqa::analysis::analyze_voltage_unbalance(
-            input.voltage_l1,
-            input.voltage_l2,
-            input.voltage_l3,
+    if (analyzer_enabled(config_, "VOLTS_AMPS_HERTZ")) {
+        common::AnalysisBatch electrical = pqa::analysis::volts_amps_hertz_batch(
+            input.voltage_l1, input.voltage_l2, input.voltage_l3,
+            input.current_l1, input.current_l2, input.current_l3,
             config_.sample_rate_hz,
-            config_.nominal_frequency_hz);
-    batch.records.push_back(common::Record{
+            config_.nominal_frequency_hz,
+            config_.tracking_minimum_amplitude,
+            input.first_sample_index);
+        batch.records.insert(batch.records.end(),
+                             electrical.records.begin(), electrical.records.end());
+    }
+
+    if (analyzer_enabled(config_, "UNBALANCE")) {
+        const pqa::analysis::SymmetricalComponents unbalance =
+            pqa::analysis::analyze_voltage_unbalance(
+                input.voltage_l1,
+                input.voltage_l2,
+                input.voltage_l3,
+                config_.sample_rate_hz,
+                config_.nominal_frequency_hz);
+        batch.records.push_back(common::Record{
         common::AnalyzerId::Unbalance,
         common::QuantityId::NegativeSequenceRatio,
         common::ChannelId::L1,
@@ -112,8 +118,8 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
         input.first_sample_index,
         size,
         common::QualityFlags::None
-    });
-    batch.records.push_back(common::Record{
+        });
+        batch.records.push_back(common::Record{
         common::AnalyzerId::Unbalance,
         common::QuantityId::ZeroSequenceRatio,
         common::ChannelId::L1,
@@ -122,10 +128,12 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
         input.first_sample_index,
         size,
         common::QualityFlags::None
-    });
+        });
+    }
 
-    common::AnalysisBatch voltage_harmonics =
-        pqa::analysis::harmonics_batch(
+    if (analyzer_enabled(config_, "HARMONICS")) {
+        common::AnalysisBatch voltage_harmonics =
+            pqa::analysis::harmonics_batch(
             input.voltage_l1,
             common::ChannelId::L1,
             common::QuantityId::HarmonicMagnitude,
@@ -134,12 +142,14 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
             config_.nominal_frequency_hz,
             config_.h_max,
             input.first_sample_index);
-    batch.records.insert(
+        batch.records.insert(
         batch.records.end(),
         voltage_harmonics.records.begin(),
-        voltage_harmonics.records.end());
+            voltage_harmonics.records.end());
+    }
 
-    common::AnalysisBatch power =
+    if (analyzer_enabled(config_, "POWER_ENERGY")) {
+        common::AnalysisBatch power =
         pqa::analysis::power_energy_batch(
             input.voltage_l1,
             input.voltage_l2,
@@ -150,18 +160,21 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
             config_.sample_rate_hz,
             config_.nominal_frequency_hz,
             input.first_sample_index);
-    batch.records.insert(
+        batch.records.insert(
         batch.records.end(),
         power.records.begin(),
-        power.records.end());
+            power.records.end());
+    }
 
-    voltage_events_.process(
-        input.voltage_l1, input.voltage_l2, input.voltage_l3,
-        input.first_sample_index);
-    common::AnalysisBatch voltage_event_output = voltage_events_.take_events();
-    batch.events.insert(batch.events.end(),
-                        voltage_event_output.events.begin(),
-                        voltage_event_output.events.end());
+    if (analyzer_enabled(config_, "VOLTAGE_EVENTS")) {
+        voltage_events_.process(
+            input.voltage_l1, input.voltage_l2, input.voltage_l3,
+            input.first_sample_index);
+        common::AnalysisBatch voltage_event_output = voltage_events_.take_events();
+        batch.events.insert(batch.events.end(),
+                            voltage_event_output.events.begin(),
+                            voltage_event_output.events.end());
+    }
 
     if (analyzer_enabled(config_, "FLICKER")) {
         common::AnalysisBatch flicker_output = flicker_.process(
@@ -173,6 +186,53 @@ common::AnalysisBatch Engine::process_block(const EngineInputBlock& input) {
             batch.records.end(),
             flicker_output.records.begin(),
             flicker_output.records.end());
+    }
+
+    if (analyzer_enabled(config_, "TRANSIENTS")) {
+        common::AnalysisBatch transient_output =
+            transients_.take_events();
+        transients_.process(
+            input.voltage_l1,
+            input.voltage_l2,
+            input.voltage_l3,
+            input.first_sample_index);
+        transient_output = transients_.take_events();
+        batch.events.insert(
+            batch.events.end(),
+            transient_output.events.begin(),
+            transient_output.events.end());
+        batch.captures.insert(
+            batch.captures.end(),
+            transient_output.captures.begin(),
+            transient_output.captures.end());
+    }
+    if (analyzer_enabled(config_, "INRUSH")) {
+        inrush_.process(
+            input.current_l1,
+            input.current_l2,
+            input.current_l3,
+            input.first_sample_index);
+        common::AnalysisBatch inrush_output = inrush_.take_events();
+        batch.events.insert(
+            batch.events.end(),
+            inrush_output.events.begin(),
+            inrush_output.events.end());
+        batch.captures.insert(
+            batch.captures.end(),
+            inrush_output.captures.begin(),
+            inrush_output.captures.end());
+    }
+    if (analyzer_enabled(config_, "MAINS_SIGNALING")) {
+        mains_signaling_.process(
+            input.voltage_l1,
+            input.voltage_l2,
+            input.voltage_l3,
+            input.first_sample_index);
+        common::AnalysisBatch signaling = mains_signaling_.take_records();
+        batch.records.insert(
+            batch.records.end(),
+            signaling.records.begin(),
+            signaling.records.end());
     }
 
     if (batch.records.size() >
@@ -206,6 +266,19 @@ common::AnalysisBatch Engine::flush() {
         batch.dropped_records += flicker.dropped_records;
         batch.flags = batch.flags | flicker.flags;
     }
+    if (analyzer_enabled(config_, "TRANSIENTS")) {
+        common::AnalysisBatch transient = transients_.flush();
+        batch.events.insert(batch.events.end(), transient.events.begin(), transient.events.end());
+        batch.captures.insert(batch.captures.end(), transient.captures.begin(), transient.captures.end());
+    }
+    if (analyzer_enabled(config_, "INRUSH")) {
+        common::AnalysisBatch inrush = inrush_.flush();
+        batch.events.insert(batch.events.end(), inrush.events.begin(), inrush.events.end());
+        batch.captures.insert(batch.captures.end(), inrush.captures.begin(), inrush.captures.end());
+    }
+    if (analyzer_enabled(config_, "MAINS_SIGNALING")) {
+        mains_signaling_.flush();
+    }
     return batch;
 }
 
@@ -213,6 +286,9 @@ void Engine::reset() {
     expected_next_index_.reset();
     voltage_events_.reset();
     flicker_.reset();
+    transients_.reset();
+    inrush_.reset();
+    mains_signaling_.reset();
 }
 
 }  // namespace pqa::engine

@@ -11,6 +11,7 @@ from pqa.domain.settings import (
 )
 from pqa.domain.signal import SampleBlock
 from pqa.sources.disturbances.base import Disturbance
+from pqa.sources.disturbances.base import CurrentDisturbance
 from pqa.sources.disturbances.harmonics import HarmonicDisturbance
 
 
@@ -25,6 +26,7 @@ class WaveformGenerator:
         *,
         sampling: SamplingSettings | None = None,
         scenario: ScenarioSettings | None = None,
+        current_disturbances: Iterable[CurrentDisturbance] | None = None,
     ) -> None:
         if isinstance(settings, PQASettings):
             self._settings = settings
@@ -67,6 +69,9 @@ class WaveformGenerator:
         if not np.isfinite(session_start_time):
             raise ValueError("session_start_time must be finite")
         self._disturbances = tuple(converted_disturbances)
+        self._current_disturbances = tuple(current_disturbances or ())
+        if any(not hasattr(disturbance, "apply") for disturbance in self._current_disturbances):
+            raise TypeError("each current disturbance must implement apply(...)")
         self._next_index = 0
         self.session_start_time = float(session_start_time)
 
@@ -125,6 +130,19 @@ class WaveformGenerator:
         current_l3 = current_peak * np.sin(
             voltage_frequency * t + np.deg2rad(scenario.current_phase_offsets_deg[2])
         )
+        for disturbance in self._current_disturbances:
+            additions = disturbance.apply(
+                n=n,
+                sample_rate=sampling.sample_rate,
+                fundamental_frequency_hz=scenario.fundamental_frequency_hz,
+                nominal_current_rms=scenario.current_rms,
+                fundamental_phase_offsets_deg=scenario.current_phase_offsets_deg,
+            )
+            if len(additions) != 3:
+                raise ValueError("a current disturbance must return three current channel arrays")
+            current_l1 = current_l1 + np.asarray(additions[0], dtype=np.float64)
+            current_l2 = current_l2 + np.asarray(additions[1], dtype=np.float64)
+            current_l3 = current_l3 + np.asarray(additions[2], dtype=np.float64)
 
         block = SampleBlock(
             voltage_l1=np.array(voltage_l1, dtype=np.float64, copy=True, order="C"),

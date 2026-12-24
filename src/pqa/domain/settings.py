@@ -145,12 +145,16 @@ class ThresholdSettings:
     swell_fraction: float = 1.10
     interruption_fraction: float = 0.10
     hysteresis_fraction: float = 0.02
+    transient_fraction: float = 0.20
+    inrush_multiplier: float = 2.0
 
     def __post_init__(self) -> None:
         dip = _finite_float(self.dip_fraction, "dip_fraction")
         swell = _finite_float(self.swell_fraction, "swell_fraction")
         interruption = _finite_float(self.interruption_fraction, "interruption_fraction")
         hysteresis = _finite_float(self.hysteresis_fraction, "hysteresis_fraction")
+        transient = _finite_float(self.transient_fraction, "transient_fraction")
+        inrush = _finite_float(self.inrush_multiplier, "inrush_multiplier")
         if not 0 < dip < 1:
             raise ValueError("dip_fraction must be between 0 and 1")
         if swell <= 1:
@@ -159,10 +163,16 @@ class ThresholdSettings:
             raise ValueError("interruption_fraction must be positive and below dip_fraction")
         if not 0 <= hysteresis < 1:
             raise ValueError("hysteresis_fraction must be in [0, 1)")
+        if transient <= 0:
+            raise ValueError("transient_fraction must be positive")
+        if inrush <= 1:
+            raise ValueError("inrush_multiplier must exceed 1")
         object.__setattr__(self, "dip_fraction", dip)
         object.__setattr__(self, "swell_fraction", swell)
         object.__setattr__(self, "interruption_fraction", interruption)
         object.__setattr__(self, "hysteresis_fraction", hysteresis)
+        object.__setattr__(self, "transient_fraction", transient)
+        object.__setattr__(self, "inrush_multiplier", inrush)
 
 
 @dataclass(frozen=True, slots=True)
@@ -199,12 +209,16 @@ class FeatureSettings:
         "UNBALANCE",
         "VOLTAGE_EVENTS",
         "FLICKER",
+        "TRANSIENTS",
+        "INRUSH",
+        "MAINS_SIGNALING",
         "POWER_ENERGY",
     )
     h_max: int = 50
     tracking_minimum_fraction_of_u_din: float = 0.10
     output_capacity: int = 1000
     flicker: FlickerSettings = field(default_factory=FlickerSettings)
+    signaling_frequencies_hz: Tuple[float, ...] = (1000.0,)
 
     def __post_init__(self) -> None:
         analyzers = tuple(str(name).upper() for name in self.enabled_analyzers)
@@ -228,6 +242,15 @@ class FeatureSettings:
             raise ValueError("output_capacity must be positive")
         if not isinstance(self.flicker, FlickerSettings):
             raise TypeError("flicker must be FlickerSettings")
+        frequencies = tuple(
+            _finite_float(value, "signaling_frequencies_hz")
+            for value in self.signaling_frequencies_hz
+        )
+        if not frequencies:
+            raise ValueError("signaling_frequencies_hz must not be empty")
+        if any(value <= 0 for value in frequencies):
+            raise ValueError("signaling frequencies must be positive")
+        object.__setattr__(self, "signaling_frequencies_hz", frequencies)
         object.__setattr__(self, "enabled_analyzers", analyzers)
         object.__setattr__(self, "tracking_minimum_fraction_of_u_din", tracking)
 

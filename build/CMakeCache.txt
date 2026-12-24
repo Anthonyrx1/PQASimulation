@@ -448,6 +448,10 @@ FETCHCONTENT_QUIET:BOOL=ON
 FETCHCONTENT_SOURCE_DIR_CATCH2:PATH=
 
 //When not empty, overrides where to find pre-populated content
+// for pocketfft
+FETCHCONTENT_SOURCE_DIR_POCKETFFT:PATH=
+
+//When not empty, overrides where to find pre-populated content
 // for pybind11
 FETCHCONTENT_SOURCE_DIR_PYBIND11:PATH=
 
@@ -456,6 +460,9 @@ FETCHCONTENT_UPDATES_DISCONNECTED:BOOL=OFF
 
 //Enables UPDATE_DISCONNECTED behavior just for population of Catch2
 FETCHCONTENT_UPDATES_DISCONNECTED_CATCH2:BOOL=OFF
+
+//Enables UPDATE_DISCONNECTED behavior just for population of pocketfft
+FETCHCONTENT_UPDATES_DISCONNECTED_POCKETFFT:BOOL=OFF
 
 //Enables UPDATE_DISCONNECTED behavior just for population of pybind11
 FETCHCONTENT_UPDATES_DISCONNECTED_PYBIND11:BOOL=OFF

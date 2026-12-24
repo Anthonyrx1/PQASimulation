@@ -1,6 +1,9 @@
 #include "dsp/fft.hpp"
 
+#include "pocketfft_hdronly.h"
+
 #include <numbers>
+#include <vector>
 #include <stdexcept>
 
 namespace pqa::dsp {
@@ -12,15 +15,26 @@ Spectrum real_fft(common::ConstDoubleSpan samples) {
     const std::size_t size = samples.size();
     Spectrum spectrum;
     spectrum.bins.reserve(size);
-    for (std::size_t k = 0; k < size; ++k) {
-        std::complex<double> sum{0.0, 0.0};
-        for (std::size_t n = 0; n < size; ++n) {
-            const double angle =
-                -2.0 * std::numbers::pi * static_cast<double>(k) *
-                static_cast<double>(n) / static_cast<double>(size);
-            sum += samples[n] * std::complex<double>(std::cos(angle), std::sin(angle));
+    spectrum.bins.resize(size / 2 + 1);
+    pocketfft::shape_t shape{size};
+    pocketfft::stride_t stride_in{sizeof(double)};
+    pocketfft::stride_t stride_out{sizeof(std::complex<double>)};
+    pocketfft::r2c(
+        shape,
+        stride_in,
+        stride_out,
+        0,
+        true,
+        samples.data(),
+        spectrum.bins.data(),
+        1.0,
+        1);
+    if (size > 1) {
+        spectrum.bins.resize(size);
+        for (std::size_t index = size / 2 + 1; index < size; ++index) {
+            spectrum.bins[index] =
+                std::conj(spectrum.bins[size - index]);
         }
-        spectrum.bins.push_back(sum);
     }
     return spectrum;
 }

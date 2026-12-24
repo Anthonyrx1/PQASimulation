@@ -21,6 +21,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(pybind11)
 
+FetchContent_Declare(
+    pocketfft
+    GIT_REPOSITORY https://github.com/mreineck/pocketfft.git
+    GIT_TAG 2b80f5e8f323e5c5f5aa8f4f579265d9c364728d
+)
+FetchContent_MakeAvailable(pocketfft)
+
 add_library(pqa_common INTERFACE)
 target_compile_features(pqa_common INTERFACE cxx_std_20)
 target_include_directories(pqa_common INTERFACE
@@ -38,6 +45,7 @@ add_library(pqa_dsp
     src/dsp/cycle_framer.cpp
 )
 target_include_directories(pqa_dsp PUBLIC src)
+target_include_directories(pqa_dsp PUBLIC ${pocketfft_SOURCE_DIR})
 target_link_libraries(pqa_dsp PUBLIC pqa_common)
 
 add_library(pqa_analysis
@@ -46,6 +54,10 @@ add_library(pqa_analysis
     src/analysis/essential/unbalance.cpp
     src/analysis/essential/voltage_events.cpp
     src/analysis/advanced/power_energy.cpp
+    src/analysis/advanced/flicker.cpp
+    src/analysis/advanced/transients.cpp
+    src/analysis/advanced/inrush.cpp
+    src/analysis/specialized/mains_signaling.cpp
     src/analysis/advanced/flicker.cpp
 )
 target_include_directories(pqa_analysis PUBLIC src)
@@ -59,7 +71,7 @@ target_include_directories(pqa_engine PUBLIC src)
 target_link_libraries(pqa_engine PUBLIC pqa_common pqa_analysis pqa_dsp)
 
 if(MSVC)
-    target_compile_options(pqa_dsp PRIVATE /W4 /WX /fp:precise)
+    target_compile_options(pqa_dsp PRIVATE /W4 /WX /wd4324 /wd4127 /fp:precise)
 else()
     target_compile_options(pqa_dsp PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()

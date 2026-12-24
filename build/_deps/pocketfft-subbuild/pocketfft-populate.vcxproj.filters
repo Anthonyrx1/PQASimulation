@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\3d747204aea2a6e551ecf4384133e2ea\pocketfft-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\b19972cb3e7ac56ac502c7f3879b04d1\pocketfft-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\0f86572bbc9423d6ea300f6ad66a4cea\pocketfft-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-subbuild\CMakeFiles\pocketfft-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{CEE12849-FA33-321D-B9E5-4CA8602215B9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

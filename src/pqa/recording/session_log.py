@@ -12,7 +12,12 @@ from pathlib import Path
 from typing import Any, Mapping, TextIO
 
 from pqa.domain.ports import SinkPort
-from pqa.domain.results import AnalysisBatch, AnalysisEvent, AnalysisRecord
+from pqa.domain.results import (
+    AnalysisBatch,
+    AnalysisCapture,
+    AnalysisEvent,
+    AnalysisRecord,
+)
 
 
 _CSV_FIELDS = (
@@ -36,6 +41,14 @@ _CSV_FIELDS = (
     "end_sample_index",
     "status",
     "event_flags",
+    "frequency_hz",
+    "capture_analyzer",
+    "capture_kind",
+    "capture_channel",
+    "trigger_sample_index",
+    "capture_sample_rate",
+    "capture_start_sample_index",
+    "capture_samples",
 )
 
 
@@ -61,6 +74,7 @@ def _record_data(record: AnalysisRecord) -> dict[str, Any]:
         "global_start_sample_index": record.global_start_sample_index,
         "sample_count": record.sample_count,
         "flags": int(record.flags),
+        "frequency_hz": record.frequency_hz,
     }
 
 
@@ -74,6 +88,18 @@ def _event_data(event: AnalysisEvent) -> dict[str, Any]:
         "end_sample_index": event.end_sample_index,
         "status": event.status.value,
         "flags": int(event.flags),
+    }
+
+
+def _capture_data(capture: AnalysisCapture) -> dict[str, Any]:
+    return {
+        "analyzer": capture.analyzer.value,
+        "kind": capture.kind.value,
+        "channel": capture.channel.value,
+        "start_sample_index": capture.start_sample_index,
+        "trigger_sample_index": capture.trigger_sample_index,
+        "sample_rate": capture.sample_rate,
+        "samples": list(capture.samples),
     }
 
 
@@ -135,6 +161,7 @@ class SessionLog(SinkPort):
                 "dropped_records": batch.dropped_records,
                 "records": [_record_data(record) for record in batch.records],
                 "events": [_event_data(event) for event in batch.events],
+                "captures": [_capture_data(capture) for capture in batch.captures],
             }
             self._stream.write(json.dumps(payload, allow_nan=False) + "\n")
         else:
@@ -172,6 +199,16 @@ class SessionLog(SinkPort):
             data["affected_channels"] = json.dumps(data["affected_channels"])
             data["event_flags"] = data.pop("flags")
             self._write_csv_row({"row_type": "event", **data})
+        for capture in batch.captures:
+            data = _capture_data(capture)
+            data["capture_samples"] = json.dumps(data.pop("samples"))
+            data["capture_analyzer"] = data.pop("analyzer")
+            data["capture_kind"] = data.pop("kind")
+            data["capture_channel"] = data.pop("channel")
+            data["capture_sample_rate"] = data.pop("sample_rate")
+            data["capture_start_sample_index"] = data.pop("start_sample_index")
+            data["trigger_sample_index"] = data.pop("trigger_sample_index")
+            self._write_csv_row({"row_type": "capture", **data})
 
     def _write_csv_row(self, row: Mapping[str, Any]) -> None:
         assert self._csv_writer is not None

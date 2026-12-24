@@ -140,6 +140,8 @@ def load_threshold_settings(path: str | Path) -> ThresholdSettings:
         swell_fraction=table.get("swell_fraction", 1.10),
         interruption_fraction=table.get("interruption_fraction", 0.10),
         hysteresis_fraction=table.get("hysteresis_fraction", 0.02),
+        transient_fraction=table.get("transient_fraction", 0.20),
+        inrush_multiplier=table.get("inrush_multiplier", 2.0),
     )
 
 
@@ -154,6 +156,9 @@ def load_feature_settings(path: str | Path) -> FeatureSettings:
             "UNBALANCE",
             "VOLTAGE_EVENTS",
             "FLICKER",
+            "TRANSIENTS",
+            "INRUSH",
+            "MAINS_SIGNALING",
             "POWER_ENERGY",
         ),
     )
@@ -177,6 +182,9 @@ def load_feature_settings(path: str | Path) -> FeatureSettings:
         ),
         output_capacity=table.get("output_capacity", 1000),
         flicker=flicker,
+        signaling_frequencies_hz=tuple(
+            table.get("signaling_frequencies_hz", (1000.0,))
+        ),
     )
 
 

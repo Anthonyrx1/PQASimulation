@@ -4,3 +4,6 @@ C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\unbalan
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\essential\voltage_events.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\voltage_events.obj
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\power_energy.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\power_energy.obj
 C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\flicker.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\flicker.obj
+C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\transients.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\transients.obj
+C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\advanced\inrush.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\inrush.obj
+C:\Users\antho\PersonalProjects\PQASimulation\cpp\src\analysis\specialized\mains_signaling.cpp;C:\Users\antho\PersonalProjects\PQASimulation\build\pqa_analysis.dir\Release\mains_signaling.obj

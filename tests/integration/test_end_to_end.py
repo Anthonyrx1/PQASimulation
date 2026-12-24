@@ -111,6 +111,7 @@ def test_bootstrap_factories_wire_fresh_engine_sources_and_session_logs(
             "thresholds",
             "enabled_analyzers",
             "flicker",
+            "signaling_frequencies_hz",
         }
         assert config["thresholds"]["dip_fraction"] == settings.thresholds.dip_fraction
     finally:

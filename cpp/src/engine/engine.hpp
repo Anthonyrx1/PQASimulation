@@ -4,6 +4,9 @@
 #include "common/outputs.hpp"
 #include "analysis/essential/voltage_events.hpp"
 #include "analysis/advanced/flicker.hpp"
+#include "analysis/advanced/transients.hpp"
+#include "analysis/advanced/inrush.hpp"
+#include "analysis/specialized/mains_signaling.hpp"
 
 #include <optional>
 
@@ -34,6 +37,9 @@ private:
     std::optional<std::int64_t> expected_next_index_;
     pqa::analysis::VoltageEventAnalyzer voltage_events_;
     pqa::analysis::FlickerAnalyzer flicker_;
+    pqa::analysis::TransientAnalyzer transients_;
+    pqa::analysis::InrushAnalyzer inrush_;
+    pqa::analysis::MainsSignalingAnalyzer mains_signaling_;
 };
 
 }  // namespace pqa::engine

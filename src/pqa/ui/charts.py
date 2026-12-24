@@ -117,3 +117,74 @@ class HarmonicBarChart(ttk.Frame):
             angle=90,
             fill="#263640",
         )
+
+
+class WaveformCaptureChart(ttk.Frame):
+    """Downsample captured waveforms by min/max per canvas pixel column."""
+
+    def __init__(self, parent: ttk.Misc) -> None:
+        super().__init__(parent)
+        self.samples: tuple[float, ...] = ()
+        self.canvas = Canvas(
+            self,
+            highlightthickness=0,
+            background="#ffffff",
+            height=220,
+        )
+        self.canvas.pack(fill="both", expand=True)
+        self.canvas.bind("<Configure>", lambda _event: self.redraw())
+
+    def update_samples(self, samples: tuple[float, ...]) -> None:
+        self.samples = tuple(samples)
+        self.redraw()
+
+    def redraw(self) -> None:
+        canvas = self.canvas
+        canvas.delete("all")
+        width = max(canvas.winfo_width(), 320)
+        height = max(canvas.winfo_height(), 220)
+        left, right, top, bottom = 48, 18, 20, 32
+        plot_width = max(1, width - left - right)
+        plot_height = max(1, height - top - bottom)
+        canvas.create_line(left, top, left, height - bottom, fill="#7a8791")
+        canvas.create_line(left, height - bottom, width - right, height - bottom, fill="#7a8791")
+        if not self.samples:
+            canvas.create_text(width / 2, height / 2, text="No capture received")
+            return
+        minimum = min(self.samples)
+        maximum = max(self.samples)
+        span = max(maximum - minimum, 1.0e-12)
+        columns = int(plot_width)
+        size = len(self.samples)
+        previous_min_y: int | None = None
+        previous_max_y: int | None = None
+        for column in range(columns):
+            start = column * size // columns
+            stop = max(start + 1, (column + 1) * size // columns)
+            stop = min(stop, size)
+            segment = self.samples[start:stop]
+            if not segment:
+                continue
+            segment_min = min(segment)
+            segment_max = max(segment)
+            min_y = int(height - bottom - (segment_min - minimum) / span * plot_height)
+            max_y = int(height - bottom - (segment_max - minimum) / span * plot_height)
+            x = left + column
+            if previous_min_y is not None:
+                canvas.create_line(
+                    left + column - 1,
+                    previous_min_y,
+                    x,
+                    min_y,
+                    fill="#2f617f",
+                )
+                canvas.create_line(
+                    left + column - 1,
+                    previous_max_y,
+                    x,
+                    max_y,
+                    fill="#3f78a5",
+                )
+            previous_min_y = min_y
+            previous_max_y = max_y
+        canvas.create_text(width / 2, height - 12, text="Capture samples")

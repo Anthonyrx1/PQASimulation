@@ -17,6 +17,9 @@ from pqa.ui.views.harmonics import HarmonicsView
 from pqa.ui.views.power_energy import PowerEnergyView
 from pqa.ui.views.unbalance import UnbalanceView
 from pqa.ui.views.volts_amps_hertz import VoltsAmpsHertzView
+from pqa.ui.views.transients import TransientsView
+from pqa.ui.views.inrush import InrushView
+from pqa.ui.views.mains_signaling import MainsSignalingView
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,8 +40,15 @@ VIEW_REGISTRY = (
     ViewRegistration("dips_swells", "Dips & Swells", "VOLTAGE_EVENTS", DipsSwellsView),
     ViewRegistration("harmonics", "Harmonics", "HARMONICS", HarmonicsView),
     ViewRegistration("unbalance", "Unbalance", "UNBALANCE", UnbalanceView),
-    ViewRegistration("flicker", "Flicker", "FLICKER", FlickerView),
     ViewRegistration("power_energy", "Power & Energy", "POWER_ENERGY", PowerEnergyView),
+    ViewRegistration("transients", "Transients", "TRANSIENTS", TransientsView),
+    ViewRegistration("inrush", "Inrush", "INRUSH", InrushView),
+    ViewRegistration(
+        "mains_signaling",
+        "Mains Signaling",
+        "MAINS_SIGNALING",
+        MainsSignalingView,
+    ),
 )
 
 
@@ -190,7 +200,7 @@ class Dashboard(ttk.Frame):
             )
             self._measure_indices[registration.mode_id] = index
         measure_menu.add_separator()
-        for label in ("Transients [Unavailable]", "Inrush [Unavailable]", "Mains Signaling [Unavailable]"):
+        for label in ("Flicker [Unavailable]",):
             measure_menu.add_command(label=label, state="disabled")
         menu_bar.add_cascade(label="Measure", menu=measure_menu)
 

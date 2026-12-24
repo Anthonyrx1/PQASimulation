@@ -86,7 +86,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include" /external:I "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pybind11-src/include" /bigobj</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -117,10 +117,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;Py_NO_LINK_LIB;CMAKE_INTDIR=\"Debug\";_native_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -147,7 +147,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include" /external:I "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pybind11-src/include" /bigobj</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -181,10 +181,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;Py_NO_LINK_LIB;CMAKE_INTDIR=\"Release\";_native_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -212,7 +212,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include" /external:I "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pybind11-src/include" /bigobj</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -246,10 +246,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;Py_NO_LINK_LIB;CMAKE_INTDIR=\"MinSizeRel\";_native_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -277,7 +277,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/antho/AppData/Local/Programs/Python/Python312/Include" /external:I "C:/Users/antho/PersonalProjects/PQASimulation/build/_deps/pybind11-src/include" /bigobj</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -309,10 +309,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;Py_NO_LINK_LIB;CMAKE_INTDIR=\"RelWithDebInfo\";_native_EXPORTS</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\antho\PersonalProjects\PQASimulation\cpp\src;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pocketfft-src;C:\Users\antho\AppData\Local\Programs\Python\Python312\Include;C:\Users\antho\PersonalProjects\PQASimulation\build\_deps\pybind11-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>

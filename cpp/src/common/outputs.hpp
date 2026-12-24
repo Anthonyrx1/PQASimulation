@@ -9,6 +9,14 @@
 
 namespace pqa::common {
 
+enum class EventKind : std::uint8_t {
+    Dip,
+    Swell,
+    Interruption,
+    Transient,
+    Inrush
+};
+
 struct Record {
     AnalyzerId analyzer;
     QuantityId quantity;
@@ -18,13 +26,19 @@ struct Record {
     std::int64_t global_start_sample_index;
     std::size_t sample_count;
     QualityFlags flags;
+    std::optional<double> frequency_hz{std::nullopt};
 };
 
-enum class EventKind : std::uint8_t {
-    Dip,
-    Swell,
-    Interruption
+struct CaptureRecord {
+    AnalyzerId analyzer;
+    EventKind kind;
+    ChannelId channel;
+    std::int64_t start_sample_index;
+    std::int64_t trigger_sample_index;
+    double sample_rate;
+    std::vector<double> samples;
 };
+
 
 enum class EventStatus : std::uint8_t {
     Open,
@@ -48,6 +62,7 @@ struct AnalysisBatch {
     std::vector<EventRecord> events;
     std::uint64_t dropped_records{0};
     QualityFlags flags{QualityFlags::None};
+    std::vector<CaptureRecord> captures;
 };
 
 }  // namespace pqa::common
