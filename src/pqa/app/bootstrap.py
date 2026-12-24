@@ -5,7 +5,9 @@ from __future__ import annotations
 import logging
 import queue
 import sys
+import threading
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -13,16 +15,25 @@ from typing import Any
 from pqa.app.session import Session, SessionState
 from pqa.config.loader import load_settings
 from pqa.domain.ports import EnginePort, SinkPort
+from pqa.domain.results import HistoricalSession, SessionSummary
 from pqa.domain.settings import PQASettings
 from pqa.engine_bridge.native_engine import NativeEngine
+from pqa.recording.history import SessionHistoryReader
+from pqa.recording.report import SessionReportBuilder
 from pqa.recording.session_log import SessionLog
 from pqa.sources.file_source import FileSource
 from pqa.sources.random_scenario import RandomScenarioSource
 from pqa.ui.application import DesktopApplication
+from pqa.ui.views.logger import LoggerView
 
 
 _LOGGER = logging.getLogger("pqa")
 _REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+
+
+@dataclass(frozen=True, slots=True)
+class _HistoryWorkerError:
+    message: str
 
 
 def load_application_settings(config_dir: str | Path | None = None) -> PQASettings:
@@ -111,7 +122,13 @@ def create_session(
     engine = make_engine(build_engine_config(settings))
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     log_path = Path(log_directory) / f"session_{timestamp}.jsonl"
-    sink = make_sink(log_path, {"input_mode": mode})
+    sink = make_sink(
+        log_path,
+        {
+            "input_mode": mode,
+            "sample_rate": settings.sampling.sample_rate,
+        },
+    )
     return Session(source, engine, sink)
 
 
@@ -136,16 +153,163 @@ def main() -> None:
         return
 
     active_session: Session | None = None
+    active_logger: LoggerView | None = None
     poll_scheduled = False
+    history_poll_scheduled = False
+    history_pending = 0
+    history_refresh_generation = 0
     close_requested = False
     menu_requested = False
     reported_session_error = False
+    history_reader = SessionHistoryReader()
+    report_builder = SessionReportBuilder()
+    history_results: queue.Queue[tuple[str, LoggerView, int, object]] = queue.Queue()
 
     def show_menu() -> None:
-        application.show_menu(start_session)
+        nonlocal active_logger
+        active_logger = None
+        application.show_menu(start_session, open_history)
+
+    def schedule_history_poll() -> None:
+        nonlocal history_poll_scheduled
+        if not history_poll_scheduled and not close_requested:
+            history_poll_scheduled = True
+            application.root.after(50, poll_history)
+
+    def launch_history_worker(
+        kind: str,
+        target: LoggerView,
+        generation: int,
+        operation: Callable[[], object],
+    ) -> None:
+        nonlocal history_pending
+        history_pending += 1
+
+        def run() -> None:
+            try:
+                result: object = operation()
+            except Exception as exc:
+                _LOGGER.exception("Logger / History %s operation failed", kind)
+                result = _HistoryWorkerError(str(exc))
+            history_results.put((kind, target, generation, result))
+
+        threading.Thread(
+            target=run,
+            name=f"pqa-history-{kind}",
+            daemon=True,
+        ).start()
+        schedule_history_poll()
+
+    def refresh_history() -> None:
+        nonlocal history_refresh_generation
+        target = active_logger
+        if target is None:
+            return
+        history_refresh_generation += 1
+        launch_history_worker(
+            "list",
+            target,
+            history_refresh_generation,
+            history_reader.list_sessions,
+        )
+
+    def load_history(session_path: str) -> None:
+        target = active_logger
+        if target is None:
+            return
+        generation = target.load_generation
+        launch_history_worker(
+            "load",
+            target,
+            generation,
+            lambda: (session_path, history_reader.load_session(session_path)),
+        )
+
+    def export_history(session_path: str, destination: str) -> None:
+        target = active_logger
+        if target is None:
+            return
+        generation = target.load_generation
+
+        def export() -> tuple[str, str]:
+            history = history_reader.load_session(session_path)
+            report_builder.export(history, destination)
+            return session_path, destination
+
+        launch_history_worker("export", target, generation, export)
+
+    def poll_history() -> None:
+        nonlocal history_poll_scheduled, history_pending
+        history_poll_scheduled = False
+        if close_requested:
+            return
+        while True:
+            try:
+                kind, target, generation, result = history_results.get_nowait()
+            except queue.Empty:
+                break
+            history_pending = max(0, history_pending - 1)
+            try:
+                current = (
+                    target is active_logger
+                    and target is application.history_view
+                    and target.is_active
+                )
+                if not current:
+                    continue
+                if isinstance(result, _HistoryWorkerError):
+                    if kind == "load" and generation == target.load_generation:
+                        target.show_error(result.message, "Unable to load session")
+                    elif (
+                        kind == "list"
+                        and generation == history_refresh_generation
+                    ):
+                        target.show_error(result.message, "Unable to refresh logs")
+                    elif (
+                        kind == "export"
+                        and generation == target.load_generation
+                    ):
+                        target.show_error(result.message, "Unable to export report")
+                    continue
+                if kind == "list" and generation == history_refresh_generation:
+                    if isinstance(result, tuple) and all(
+                        isinstance(item, SessionSummary) for item in result
+                    ):
+                        target.set_sessions(result)
+                elif kind == "load":
+                    if (
+                        isinstance(result, tuple)
+                        and len(result) == 2
+                        and isinstance(result[0], str)
+                        and isinstance(result[1], HistoricalSession)
+                    ):
+                        target.set_loaded_session(result[1], result[0], generation)
+                elif kind == "export" and generation == target.load_generation:
+                    if (
+                        isinstance(result, tuple)
+                        and len(result) == 2
+                        and isinstance(result[1], str)
+                    ):
+                        target.show_export_confirmation(result[1])
+            finally:
+                history_results.task_done()
+        if history_pending:
+            schedule_history_poll()
+
+    def open_history() -> None:
+        nonlocal active_logger
+        view = application.show_history(
+            on_refresh=refresh_history,
+            on_load=load_history,
+            on_export=export_history,
+            on_back=show_menu,
+        )
+        active_logger = view
+        view.set_active(True)
+        view.refresh()
 
     def start_session(mode: str, options: Mapping[str, str]) -> None:
-        nonlocal active_session, reported_session_error
+        nonlocal active_session, active_logger, reported_session_error
         if active_session is not None and active_session.is_alive:
             application.show_error(
                 "Session is still running",
@@ -161,13 +325,19 @@ def main() -> None:
             return
         active_session = session
         reported_session_error = False
-        application.show_dashboard(
+        dashboard = application.show_dashboard(
             getattr(session.source, "session_metadata", {}),
             on_stop=session.stop,
             on_new_session=request_new_session,
             settings=settings,
             on_exit=close_window,
+            on_history_refresh=refresh_history,
+            on_history_load=load_history,
+            on_history_export=export_history,
         )
+        active_logger = dashboard.views.get("logger")
+        if not isinstance(active_logger, LoggerView):
+            active_logger = None
         schedule_poll()
 
     def report_session_error(session: Session) -> None:

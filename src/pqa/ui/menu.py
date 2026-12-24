@@ -16,9 +16,11 @@ class StartupMenu(ttk.Frame):
         self,
         parent: ttk.Misc,
         on_start: StartCallback,
+        on_history: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(parent, padding=28)
         self._on_start = on_start
+        self._on_history = on_history
         self._mode = StringVar(value="random")
         self._file_path = StringVar()
         self._duration = StringVar(value="2.0")
@@ -37,12 +39,22 @@ class StartupMenu(ttk.Frame):
 
         self._build_file_mode()
         self._build_random_mode()
+        actions = ttk.Frame(self)
+        actions.pack(fill="x", pady=(24, 0))
+        self.history_button: ttk.Button | None = None
+        if self._on_history is not None:
+            self.history_button = ttk.Button(
+                actions,
+                text="Logger / History",
+                command=self._on_history,
+            )
+            self.history_button.pack(side="left")
         ttk.Button(
-            self,
+            actions,
             text="Start Session",
             style="Accent.TButton",
             command=self._start,
-        ).pack(anchor="e", pady=(24, 0), ipadx=16, ipady=6)
+        ).pack(side="right", ipadx=16, ipady=6)
 
     def _build_file_mode(self) -> None:
         frame = ttk.LabelFrame(self, text="User waveform file input", padding=16)

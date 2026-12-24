@@ -7,6 +7,7 @@ from tkinter import Tk, messagebox, ttk
 
 from pqa.ui.dashboard import Dashboard
 from pqa.ui.menu import StartupMenu, StartCallback
+from pqa.ui.views.logger import LoggerView
 from pqa.domain.settings import PQASettings
 
 
@@ -51,15 +52,21 @@ class DesktopApplication:
         style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"))
         self._screen: ttk.Frame | None = None
         self.dashboard: Dashboard | None = None
+        self.history_view: LoggerView | None = None
 
-    def show_menu(self, on_start: StartCallback) -> None:
+    def show_menu(
+        self,
+        on_start: StartCallback,
+        on_history: Callable[[], None] | None = None,
+    ) -> None:
         self._replace_screen()
         self.dashboard = None
+        self.history_view = None
         try:
             self.root.config(menu="")
         except Exception:
             pass
-        self._screen = StartupMenu(self.root, on_start)
+        self._screen = StartupMenu(self.root, on_start, on_history)
         self._screen.pack(fill="both", expand=True)
 
     def show_dashboard(
@@ -69,6 +76,9 @@ class DesktopApplication:
         on_new_session: Callable[[], None],
         settings: PQASettings | None = None,
         on_exit: Callable[[], None] | None = None,
+        on_history_refresh: Callable[[], None] | None = None,
+        on_history_load: Callable[[str], None] | None = None,
+        on_history_export: Callable[[str, str], None] | None = None,
     ) -> Dashboard:
         self._replace_screen()
         dashboard = Dashboard(
@@ -78,11 +88,41 @@ class DesktopApplication:
             on_new_session,
             settings,
             on_exit,
+            on_history_refresh,
+            on_history_load,
+            on_history_export,
         )
         self.dashboard = dashboard
+        logger = dashboard.views.get("logger")
+        self.history_view = logger if isinstance(logger, LoggerView) else None
         self._screen = dashboard
         dashboard.pack(fill="both", expand=True)
         return dashboard
+
+    def show_history(
+        self,
+        on_refresh: Callable[[], None],
+        on_load: Callable[[str], None],
+        on_export: Callable[[str, str], None],
+        on_back: Callable[[], None],
+    ) -> LoggerView:
+        self._replace_screen()
+        self.dashboard = None
+        try:
+            self.root.config(menu="")
+        except Exception:
+            pass
+        view = LoggerView(
+            self.root,
+            on_refresh=on_refresh,
+            on_load=on_load,
+            on_export=on_export,
+            on_back=on_back,
+        )
+        self.history_view = view
+        self._screen = view
+        view.pack(fill="both", expand=True)
+        return view
 
     def show_error(self, title: str, message: str) -> None:
         messagebox.showerror(title, message, parent=self.root)

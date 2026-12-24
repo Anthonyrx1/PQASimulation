@@ -20,6 +20,7 @@ from pqa.ui.views.volts_amps_hertz import VoltsAmpsHertzView
 from pqa.ui.views.transients import TransientsView
 from pqa.ui.views.inrush import InrushView
 from pqa.ui.views.mains_signaling import MainsSignalingView
+from pqa.ui.views.logger import LoggerView
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +50,12 @@ VIEW_REGISTRY = (
         "MAINS_SIGNALING",
         MainsSignalingView,
     ),
+    ViewRegistration(
+        "logger",
+        "Logger / History",
+        "LOGGER_HISTORY",
+        LoggerView,
+    ),
 )
 
 
@@ -63,6 +70,9 @@ class Dashboard(ttk.Frame):
         on_new_session: Callable[[], None],
         settings: PQASettings | None = None,
         on_exit: Callable[[], None] | None = None,
+        on_history_refresh: Callable[[], None] | None = None,
+        on_history_load: Callable[[str], None] | None = None,
+        on_history_export: Callable[[str, str], None] | None = None,
     ) -> None:
         super().__init__(parent)
         self._on_stop = on_stop
@@ -103,7 +113,7 @@ class Dashboard(ttk.Frame):
         active = tuple(
             registration
             for registration in VIEW_REGISTRY
-            if registration.feature_name in enabled
+            if registration.mode_id == "logger" or registration.feature_name in enabled
         )
         self._mode_titles = tuple(registration.title for registration in active)
         self._title_to_registration = {
@@ -146,7 +156,15 @@ class Dashboard(ttk.Frame):
         self._setup_view: SetupView | None = None
 
         for registration in active:
-            if registration.mode_id == "harmonics" and settings is not None:
+            if registration.mode_id == "logger":
+                view = registration.view_class(
+                    self._page,
+                    on_refresh=on_history_refresh,
+                    on_load=on_history_load,
+                    on_export=on_history_export,
+                    active=False,
+                )
+            elif registration.mode_id == "harmonics" and settings is not None:
                 view = registration.view_class(
                     self._page,
                     h_max=settings.features.h_max,
@@ -175,9 +193,14 @@ class Dashboard(ttk.Frame):
         root.config(menu=menu_bar)
 
         session_menu = Menu(menu_bar, tearoff=False)
+        self.session_menu = session_menu
         session_menu.add_command(
             label="New Session / Back to Menu",
             command=self._on_new_session,
+        )
+        session_menu.add_command(
+            label="Logger / History",
+            command=lambda: self.show_view("logger"),
         )
         session_menu.add_command(label="Stop Session", command=self._on_stop)
         session_menu.add_separator()
@@ -219,12 +242,20 @@ class Dashboard(ttk.Frame):
     def show_view(self, view_id: str) -> None:
         if view_id not in self.views:
             return
+        if self._active_view == "logger":
+            logger_view = self.views.get("logger")
+            if isinstance(logger_view, LoggerView):
+                logger_view.set_active(False)
         if self._setup_view is not None:
             self._setup_view.grid_remove()
         if self._active_view is not None:
             self.views[self._active_view].grid_remove()
         self._active_view = view_id
         self.views[view_id].grid()
+        if view_id == "logger":
+            logger_view = self.views.get("logger")
+            if isinstance(logger_view, LoggerView):
+                logger_view.set_active(True)
         for title, registration in self._title_to_registration.items():
             if registration.mode_id == view_id:
                 self._mode.set(title)
@@ -233,6 +264,10 @@ class Dashboard(ttk.Frame):
     def show_setup(self) -> None:
         if self.settings is None:
             return
+        if self._active_view == "logger":
+            logger_view = self.views.get("logger")
+            if isinstance(logger_view, LoggerView):
+                logger_view.set_active(False)
         if self._active_view is not None:
             self.views[self._active_view].grid_remove()
         if self._setup_view is None:

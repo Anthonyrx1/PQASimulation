@@ -1,4 +1,7 @@
 import csv
+import os
+import subprocess
+import sys
 
 import numpy as np
 
@@ -97,6 +100,8 @@ def test_bootstrap_factories_wire_fresh_engine_sources_and_session_logs(
         assert file_session.engine is not random_session.engine
         assert all(isinstance(session.sink, SessionLog) for session in (file_session, random_session))
         assert file_session.sink.path.parent == tmp_path / "logs"
+        assert file_session.sink.metadata["sample_rate"] == settings.sampling.sample_rate
+        assert random_session.sink.metadata["sample_rate"] == settings.sampling.sample_rate
         assert random_session.source.seed == 24680
         config = created_engines[0].config
         assert set(config) == {
@@ -117,3 +122,26 @@ def test_bootstrap_factories_wire_fresh_engine_sources_and_session_logs(
     finally:
         file_session.sink.close()
         random_session.sink.close()
+
+
+def test_ui_modules_do_not_import_recording_implementations():
+    environment = os.environ.copy()
+    source_root = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "src")
+    )
+    environment["PYTHONPATH"] = source_root + os.pathsep + environment.get("PYTHONPATH", "")
+    command = (
+        "import sys; "
+        "import pqa.ui.application; "
+        "import pqa.ui.dashboard; "
+        "import pqa.ui.views.logger; "
+        "assert 'pqa.recording' not in sys.modules"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", command],
+        check=False,
+        capture_output=True,
+        text=True,
+        env=environment,
+    )
+    assert completed.returncode == 0, completed.stderr

@@ -117,3 +117,54 @@ class AnalysisBatch:
     dropped_records: int
     flags: QualityFlags
     captures: Tuple[AnalysisCapture, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class SessionSummary:
+    session_path: str
+    session_id: str
+    session_start_time: float | str | None
+    input_mode: str
+    input_file_path: str | None = None
+    random_seed: int | None = None
+    sample_rate: float | None = None
+    diagnostics: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class QuantityStatistics:
+    analyzer: AnalyzerId
+    quantity: QuantityId
+    channel: ChannelId
+    harmonic_order: int | None
+    frequency_hz: float | None
+    count: int
+    minimum: float
+    maximum: float
+    mean: float
+    total: float
+    flags: QualityFlags
+
+
+@dataclass(frozen=True, slots=True)
+class CaptureSummary:
+    analyzer: AnalyzerId
+    kind: EventKind
+    channel: ChannelId
+    start_sample_index: int
+    trigger_sample_index: int
+    sample_rate: float
+    sample_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class HistoricalSession:
+    summary: SessionSummary
+    statistics: Tuple[QuantityStatistics, ...]
+    events: Tuple[AnalysisEvent, ...]
+    captures: Tuple[CaptureSummary, ...]
+    record_count: int
+    event_count: int
+    capture_count: int
+    dropped_records: int
+    diagnostics: Tuple[str, ...] = ()

@@ -12,10 +12,14 @@ from pqa.domain.results import (
     ChannelId,
     EventKind,
     EventStatus,
+    HistoricalSession,
     QualityFlags,
+    QuantityStatistics,
     QuantityId,
+    SessionSummary,
 )
 from pqa.ui.application import DesktopApplication
+from pqa.ui.views.logger import LoggerView
 from pqa.domain.settings import PQASettings
 
 
@@ -136,6 +140,7 @@ def test_dashboard_and_measurement_views_render_batch():
             "transients",
             "inrush",
             "mains_signaling",
+            "logger",
         }
         assert len(dashboard.views["volts_amps_hertz"].table.get_children()) == 7
         assert len(dashboard.views["dips_swells"].table.get_children()) == 3
@@ -179,9 +184,14 @@ def test_dropdown_navigation_filters_and_setup_view():
                 "Transients",
                 "Inrush",
                 "Mains Signaling",
+                "Logger / History",
             )
         )
-        assert dashboard.measure_menu.index("end") >= 8
+        assert dashboard.measure_menu.index("end") >= 9
+        assert "Logger / History" in dashboard.mode_selector["values"]
+        dashboard.session_menu.invoke("Logger / History")
+        assert dashboard._active_view == "logger"
+        assert dashboard.views["logger"].is_active
 
         dashboard.show_view("harmonics")
         harmonics = dashboard.views["harmonics"]
@@ -227,9 +237,98 @@ def test_dropdown_navigation_filters_and_setup_view():
         application.root.update_idletasks()
         assert harmonics.chart.canvas.winfo_width() >= 320
 
-        application.show_menu(lambda _mode, _options: None)
+        history_opened = []
+        application.show_menu(
+            lambda _mode, _options: None,
+            on_history=lambda: history_opened.append(True),
+        )
         application.root.update_idletasks()
         assert application.dashboard is None
         assert application.root.cget("menu") == ""
+        menu = application._screen
+        assert menu.history_button is not None
+        menu.history_button.invoke()
+        assert history_opened == [True]
+    finally:
+        application.destroy()
+
+
+def test_logger_view_callbacks_render_and_ignore_live_batches(monkeypatch):
+    try:
+        application = DesktopApplication()
+    except Exception as exc:
+        pytest.skip(f"Tk display is unavailable: {exc}")
+    try:
+        application.withdraw()
+        refreshed = []
+        loaded_paths = []
+        exports = []
+        view = LoggerView(
+            application.root,
+            on_refresh=lambda: refreshed.append(True),
+            on_load=loaded_paths.append,
+            on_export=lambda path, destination: exports.append((path, destination)),
+        )
+        view.pack(fill="both", expand=True)
+        summary = SessionSummary(
+            session_path="history.jsonl",
+            session_id="session-1",
+            session_start_time=1000.0,
+            input_mode="random",
+            random_seed=11,
+            sample_rate=1000.0,
+        )
+        view.set_sessions((summary,))
+        item = view.session_table.get_children()[0]
+        view.session_table.selection_set(item)
+        view.session_table.event_generate("<<TreeviewSelect>>")
+        application.root.update()
+        assert loaded_paths == ["history.jsonl"]
+        assert str(view.export_button["state"]) == "disabled"
+
+        statistic = QuantityStatistics(
+            AnalyzerId.RMS,
+            QuantityId.VOLTAGE_RMS,
+            ChannelId.L1,
+            None,
+            None,
+            1,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            QualityFlags.NONE,
+        )
+        historical = HistoricalSession(
+            summary,
+            (statistic,),
+            (),
+            (),
+            1,
+            0,
+            0,
+            0,
+        )
+        assert view.set_loaded_session(
+            historical,
+            "history.jsonl",
+            view.load_generation,
+        )
+        assert str(view.export_button["state"]) == "normal"
+        view.render(_sample_batch())
+        assert view.loaded_session is historical
+        assert len(view.statistics_table.get_children()) == 1
+
+        view.refresh()
+        assert refreshed == [True]
+        import pqa.ui.views.logger as logger_module
+
+        monkeypatch.setattr(
+            logger_module.filedialog,
+            "asksaveasfilename",
+            lambda **_kwargs: "report.md",
+        )
+        view._choose_export_destination()
+        assert exports == [("history.jsonl", "report.md")]
     finally:
         application.destroy()
